@@ -51,4 +51,24 @@ noncomputable def weakTree : Fn := fun n => supOf fun m =>
     have hb : 2 ≤ (T b).size := by have := small bc; omega
     exact bad a b ab (LabelledTree.embeds_of_size_two ha hb fun _ _ => Subsingleton.elim ..)
 
+/-- Use descending chains on n + 1, n, …, 1 vertices. Each is too large to inject into the
+next, so the budget n admits a sequence one term longer than the monotonicity bound alone
+gives. -/
+theorem le_weakTree (n : ℕ) : ((n + 1 : ℕ) : ℕ∞) ≤ weakTree n := by
+  apply le_supOf
+  refine ⟨fun i : Fin (n + 1) => .chain (n - i.val) 0, fun i => ?_, ?_⟩
+  · change n - i.val + 1 ≤ i.val + 1 + n
+    have := i.isLt
+    omega
+  · rintro i j hij ⟨f, _⟩
+    have h : n - i.val + 1 ≤ n - j.val + 1 := Fin.le_of_embedding f
+    change i.val < j.val at hij
+    omega
+
+@[googol_edge]
+theorem weakTree_one_lt_two : weakTree 1 < weakTree 2 := by
+  have h : ((3 : ℕ) : ℕ∞) ≤ weakTree 2 := le_weakTree 2
+  rw [weakTree_one]
+  exact lt_of_lt_of_le (Nat.cast_lt.mpr (by decide : (2 : ℕ) < 3)) h
+
 end Googology
