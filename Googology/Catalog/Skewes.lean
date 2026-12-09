@@ -62,4 +62,23 @@ private theorem three_powers_lt {a b : ℕ} (h : a < b) :
   iterate 3 apply Real.exp_le_exp.mpr
   linarith [Real.add_one_le_exp (7705 / 1000 : ℝ)]
 
+/-- The conditional and unconditional bounds of 1955 are strictly ordered: the unconditional one
+adds a fourth exponential, which is more than the whole conditional ceiling. -/
+@[googol_edge] theorem skewesConditional_lt_unconditional :
+    skewesConditional < skewesUnconditional := by
+  unfold skewesConditional skewesUnconditional
+  apply Nat.cast_lt.mpr
+  rw [Nat.lt_ceil]
+  have hmono : Real.exp (Real.exp (Real.exp (7703 / 1000 : ℝ))) <
+      Real.exp (Real.exp (Real.exp (7705 / 1000 : ℝ))) := by
+    iterate 3 apply Real.exp_lt_exp.mpr
+    norm_num
+  have hbig : Real.exp (Real.exp (Real.exp (7703 / 1000 : ℝ))) + 1 <
+      Real.exp (Real.exp (Real.exp (Real.exp (7705 / 1000 : ℝ)))) := by
+    have hle : Real.exp (Real.exp (Real.exp (7705 / 1000 : ℝ))) + 1 ≤
+        Real.exp (Real.exp (Real.exp (Real.exp (7705 / 1000 : ℝ)))) :=
+      Real.add_one_le_exp _
+    linarith
+  exact (Nat.ceil_lt_add_one (Real.exp_pos _).le).trans hbig
+
 end Googology
