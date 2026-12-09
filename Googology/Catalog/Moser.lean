@@ -1,6 +1,7 @@
 import Googology.Graph.Attr
 import Googology.Notation.PolygonBounds
 import Googology.Catalog.Arrow
+import Googology.Catalog.Graham
 
 /-!
 # The mega, the megiston and Moser's number
@@ -87,5 +88,38 @@ theorem megiston_lt_moser : megiston < moser := by
       _ = polygon 3 2 := (polygon_succ_two 2).symm
       _ ≤ polygon (polygon 2 2 - 3) 2 := polygon_level_mono (by omega) (by norm_num)
   exact Nat.cast_lt.mpr h
+
+/-- Moser's number is smaller than Graham's number: the mega already exceeds the number of sides of
+Moser's polygon, so Moser's number is far below the second Graham term. -/
+@[googol_edge]
+theorem moser_lt_graham : moser < graham := by
+  have h256 : 256 ≤ polygon 2 2 := le_polygon_two_two
+  -- `K = mega - 3` sides gives `3↑↑^(K+2) 3`, which is `3↑↑^(mega-1) 3`.
+  have hK : polygon (polygon 2 2 - 3) 2 < arrow3 (polygon 2 2 - 1) 3 := by
+    have h := polygon_two_lt_arrow3 (polygon 2 2 - 3)
+    have hidx : polygon 2 2 - 3 + 2 = polygon 2 2 - 1 := by omega
+    rwa [hidx] at h
+  -- The mega is below `g₁ = 3↑↑↑↑3`, so `mega - 1 ≤ g₁`.
+  have hg1 : polygon 2 2 - 1 ≤ grahamSeq 1 := by
+    have hlt : polygon 2 2 < grahamSeq 1 := by
+      have hmid : arrow3 2 259 ≤ arrow3 3 3 := by
+        rw [show arrow3 3 3 = arrow3 2 (arrow3 2 3) from arrow3_succ_three 2]
+        refine arrow3_mono 2 ?_
+        rw [arrow3_two_three]
+        norm_num
+      have hsup : arrow3 3 3 ≤ arrow3 4 3 := by
+        rw [show arrow3 4 3 = arrow3 3 (arrow3 3 3) from arrow3_succ_three 3]
+        exact arrow3_mono 3 ((by norm_num : 3 ≤ 3 * 3).trans (three_mul_le_arrow3 3 3))
+      calc polygon 2 2 < arrow3 2 259 := polygon_two_two_lt_arrow3_two
+        _ ≤ arrow3 3 3 := hmid
+        _ ≤ arrow3 4 3 := hsup
+        _ = grahamSeq 1 := grahamSeq_one.symm
+    omega
+  have hlevel : arrow3 (polygon 2 2 - 1) 3 ≤ arrow3 (grahamSeq 1) 3 :=
+    arrow3_level_mono hg1 (by norm_num)
+  have hmono : arrow3 (grahamSeq 1) 3 ≤ grahamSeq 2 := by
+    rw [grahamSeq_succ 1]
+  have hlast : grahamSeq 2 ≤ grahamSeq 64 := grahamSeq_strictMono.monotone (by norm_num)
+  exact Nat.cast_lt.mpr (hK.trans_le (hlevel.trans (hmono.trans hlast)))
 
 end Googology
