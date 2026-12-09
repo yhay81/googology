@@ -6,6 +6,7 @@ import Googology.Notation.Polygon
 import Googology.Notation.ArrowTen
 import Googology.Catalog.Arrow
 import Googology.Catalog.Graham
+import Googology.Catalog.TowerBase
 import Googology.Catalog.Bowers
 import Googology.Catalog.Moser
 import Googology.Claims.Moser
