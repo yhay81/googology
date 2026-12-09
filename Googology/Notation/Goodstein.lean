@@ -48,10 +48,73 @@ theorem le_rise {f : ℕ → ℕ} (hf : ∀ x, x ≤ f x) (r n : ℕ) : n ≤ ri
   | zero => exact hf n
   | succ r ih => exact le_iterate ih n n
 
+private theorem lt_iterate_succ {f : ℕ → ℕ} (hf : ∀ x, 1 ≤ x → x < f x) :
+    ∀ k n, 1 ≤ n → n < f^[k + 1] n := by
+  intro k
+  induction k with
+  | zero =>
+    intro n hn
+    simpa using hf n hn
+  | succ k ih =>
+    intro n hn
+    have h1 : n < f^[k + 1] n := ih n hn
+    rw [Function.iterate_succ_apply']
+    exact h1.trans (hf _ (hn.trans h1.le))
+
+/-- A function that strictly increases every argument has strictly increasing iterates. -/
+theorem iterate_lt_iterate_succ {f : ℕ → ℕ} (hf : ∀ x, x < f x) (k n : ℕ) :
+    f^[k] n < f^[k.succ] n := by
+  induction k with
+  | zero =>
+    show n < f n
+    exact hf n
+  | succ k _ =>
+    have h : f^[k.succ.succ] n = f (f^[k.succ] n) := Function.iterate_succ_apply' f k.succ n
+    rw [h]
+    exact hf _
+
+/-- The iterates of a strictly expanding function strictly increase with the exponent. -/
+theorem iterate_lt_iterate_of_lt {f : ℕ → ℕ} (hf : ∀ x, x < f x) :
+    ∀ {k l : ℕ}, k < l → ∀ n, f^[k] n < f^[l] n := by
+  intro k l
+  induction l generalizing k with
+  | zero =>
+    intro hkl n
+    omega
+  | succ l ih =>
+    intro hkl n
+    rcases eq_or_lt_of_le (Nat.le_of_lt_succ hkl) with h | h
+    · rw [h]
+      exact iterate_lt_iterate_succ hf l n
+    · exact (ih h n).trans (iterate_lt_iterate_succ hf l n)
+
+/-- One `rise` step is exactly the corresponding iterate of the base function. -/
+theorem rise_one (f : ℕ → ℕ) (n : ℕ) : rise f 1 n = f^[n] n := rfl
+
+/-- A function that strictly increases every positive argument stays strictly increasing after
+any number of `rise` steps, as long as the argument is positive. -/
+theorem lt_rise {f : ℕ → ℕ} (hf : ∀ x, 1 ≤ x → x < f x) : ∀ r n, 1 ≤ n → n < rise f r n := by
+  intro r
+  induction r with
+  | zero =>
+    intro n hn
+    exact hf n hn
+  | succ r ih =>
+    intro n hn
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+    exact lt_iterate_succ ih k (k + 1) (by omega)
+
 theorem le_block (q n : ℕ) : n ≤ block q n := by
   induction q generalizing n with
   | zero => exact Nat.le_succ n
   | succ q ih => exact le_rise ih n n
+
+/-- The first block strictly increases every argument, including zero. -/
+theorem lt_block_one (n : ℕ) : n < block 1 n := by
+  cases n with
+  | zero => decide
+  | succ k =>
+    exact lt_rise (f := block 0) (fun x _ => Nat.lt_succ_self x) (k + 1) (k + 1) (by omega)
 
 theorem le_first_successor (n : ℕ) (hn : 1 ≤ n) : block 1 n ≤ rise (block 1) 1 n := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)

@@ -60,6 +60,19 @@ def wainerOmegaSquared : Fn := fun n => (Wainer.block n n : ℕ)
 @[googol_edge] theorem wainerOmega_le_succ : Fn.LeFrom 1 wainerOmega wainerOmegaSucc :=
   fun n hn => Nat.cast_le.mpr (Wainer.le_first_successor n hn)
 
+/-- The comparison at the first limit level is strict for every argument from two onwards:
+`wainerOmegaSucc n` iterates the first block `n` times, which beats the block itself. -/
+theorem wainerOmega_lt_succ_of_two {n : ℕ} (hn : 2 ≤ n) : wainerOmega n < wainerOmegaSucc n := by
+  have hb : ∀ x, x < Wainer.block 1 x := Wainer.lt_block_one
+  have h : Wainer.block 1 n < Wainer.rise (Wainer.block 1) 1 n := by
+    rw [Wainer.rise_one]
+    exact Wainer.iterate_lt_iterate_of_lt hb (k := 1) (l := n) (by omega) n
+  exact ENat.natCast_lt_natCast.mpr h
+
+/-- The comparison at the first limit level is strict at 3. -/
+@[googol_edge] theorem wainerOmega_three_lt_succ : wainerOmega 3 < wainerOmegaSucc 3 :=
+  wainerOmega_lt_succ_of_two (by omega)
+
 @[googol_edge] theorem wainerOmega_finite : Fn.AllFinite wainerOmega := fun _ => ENat.natCast_ne_top _
 @[googol_edge] theorem wainerOmegaSucc_finite : Fn.AllFinite wainerOmegaSucc := fun _ => ENat.natCast_ne_top _
 @[googol_edge] theorem wainerOmegaSquared_finite : Fn.AllFinite wainerOmegaSquared := fun _ => ENat.natCast_ne_top _
