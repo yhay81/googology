@@ -3,6 +3,7 @@ import Googology.Graph.Attr
 import Googology.Graph.Export
 import Googology.Notation.Arrow
 import Googology.Notation.Polygon
+import Googology.Notation.FriedmanEncoding
 import Googology.Notation.ArrowTen
 import Googology.Catalog.Arrow
 import Googology.Catalog.Graham

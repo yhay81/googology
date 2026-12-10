@@ -1,4 +1,5 @@
 import Googology.Catalog.LongSequences
+import Googology.Notation.FriedmanEncoding
 import Googology.Notation.BinaryArrow
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
@@ -80,5 +81,23 @@ def friedmanFourBound : Num :=
   ((A^[A 187196] 1 : ℕ) : ℕ∞)
 
 @[googol_edge] theorem friedmanFour_finite : friedmanFourBound ≠ ⊤ := ENat.natCast_ne_top _
+
+/-- Three fresh letters suffice to encode a bad sequence for F(k) in the
+single word problem. The construction gives length 2^(m+2) - 1 for m words. -/
+theorem friedmanF_le_friedmanN_of_add_three_le {k l : ℕ} (h : k + 3 ≤ l) :
+    friedmanF k ≤ friedmanN l := by
+  unfold friedmanF
+  split
+  · exact zero_le
+  apply supOf_le
+  rintro m ⟨u, hu, bad⟩
+  have hm : m ≤ 2 ^ (m + 2) - 1 := by
+    have := Nat.lt_two_pow_self (n := m + 2)
+    omega
+  exact (Nat.cast_le.mpr hm).trans (le_supOf (FriedmanEncoding.encode h u hu bad))
+
+@[googol_edge "Friedman, Long Finite Sequences, Lemma 5.3. https://doi.org/10.1006/jcta.2000.3154"]
+theorem friedmanF_le_n_shift : Fn.LeAffine 1 1 7 friedmanF friedmanN :=
+  fun _ _ => friedmanF_le_friedmanN_of_add_three_le (by omega)
 
 end Googology
