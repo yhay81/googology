@@ -16,9 +16,6 @@ theorem goodstein_finite : Fn.AllFinite goodstein := by sorry
 @[googol_edge "Andrés Caicedo, Goodstein’s function (2007), §1.1 after Theorem 1.6. https://andrescaicedo.wordpress.com/wp-content/uploads/2008/04/goodstein.pdf#page=4"]
 theorem googol_lt_goodstein_four : googol < goodstein 4 := by sorry
 
-@[googol_edge "Caicedo, Goodstein’s function, Theorem 1.11 and its example G(4) = f_ω(3) − 2, with the first term indexed 1. https://andrescaicedo.wordpress.com/wp-content/uploads/2008/04/goodstein.pdf#page=6"]
-theorem goodstein_four_lt_wainer : goodstein 4 < wainerOmega 3 := by sorry
-
 @[googol_edge "Caicedo, Goodstein’s function, §1.1, pp. 4–5 of the manuscript: even the digit count of G(5) exceeds G(4). https://andrescaicedo.wordpress.com/wp-content/uploads/2008/04/goodstein.pdf#page=4"]
 theorem goodstein_four_lt_five : goodstein 4 < goodstein 5 := by sorry
 
