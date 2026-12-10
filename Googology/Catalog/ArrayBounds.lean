@@ -64,6 +64,24 @@ private theorem ten_rank_strict {b : ℕ} (hb : 3 ≤ b) : StrictMono (fun k => 
 @[googol_edge] theorem tridecal_lt_boogol : tridecal < boogol :=
   Nat.cast_lt.mpr (ten_rank_strict (by decide : 3 ≤ 10) (by decide : 10 < 100))
 
+/-- Boogol is below `3 ↑¹⁰¹ 3`, while `g₂` uses `g₁ ≥ 101` arrows between its threes. -/
+@[googol_edge] theorem boogol_lt_grahamG_two : boogol < grahamG 2 := by
+  have h11 : 11 ≤ arrow3 100 3 :=
+    (by decide : 11 ≤ 100 + 9).trans (add_nine_le_arrow3_three 100)
+  have hg : 101 ≤ grahamSeq 1 := by
+    rw [grahamSeq_one]
+    calc
+      101 ≤ arrow3 2 3 := by rw [arrow3_two_three]; decide
+      _ ≤ arrow3 4 3 := arrow3_level_mono (by decide) (by decide)
+  have h : arrow 10 100 10 < grahamSeq 2 :=
+    calc
+      arrow 10 100 10 < arrow3 100 11 := arrow_ten_lt_arrow3_succ 98 10
+      _ ≤ arrow3 100 (arrow3 100 3) := arrow3_mono 100 h11
+      _ = arrow3 101 3 := (arrow3_succ_three 100).symm
+      _ ≤ arrow3 (grahamSeq 1) 3 := arrow3_level_mono hg (by decide)
+      _ = grahamSeq 2 := (grahamSeq_succ 1).symm
+  exact Nat.cast_lt.mpr h
+
 private def tenStep (n : ℕ) := arrow 10 n 10
 
 private theorem three_lt_tenStep (k : ℕ) : arrow3 k 3 < tenStep k :=
