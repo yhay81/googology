@@ -39,6 +39,12 @@ private theorem ten_rank_strict {b : ℕ} (hb : 3 ≤ b) : StrictMono (fun k => 
 @[googol_edge] theorem giggol_lt_gaggol : giggol < gaggol :=
   Nat.cast_lt.mpr (ten_rank_strict (by decide : 3 ≤ 100) (by decide : 2 < 3))
 
+/-- Twelve pentation steps at base three lie below Gaggol's hundred steps at base ten. -/
+@[googol_edge] theorem pent3_twelve_lt_gaggol : pent3 12 < gaggol :=
+  Nat.cast_lt.mpr
+    ((arrow3_strictMono 2 (by decide : 12 < 100)).trans_le
+      (arrow3_le_arrow_ten 3 100))
+
 @[googol_edge] theorem gaggol_lt_geegol : gaggol < geegol :=
   Nat.cast_lt.mpr (ten_rank_strict (by decide : 3 ≤ 100) (by decide : 3 < 4))
 
