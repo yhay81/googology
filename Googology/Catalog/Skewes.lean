@@ -45,6 +45,20 @@ private theorem three_powers_lt {a b : ℕ} (h : a < b) :
 @[googol_edge] theorem googolplex_lt_skewes : googolplex < skewes :=
   two_powers_lt (a := 100) (b := 10 ^ 34) (by norm_num)
 
+/-- A power tower of five threes lies below Skewes's 1933 bound: start with
+`3↑↑3 ≤ 10^34` and compare two further powers using `3^e < 10^N` for `0 < e ≤ N`. -/
+@[googol_edge] theorem tetr3_five_lt_skewes : tetr3 5 < skewes := by
+  have h3 : arrow3 2 3 ≤ 10 ^ 34 := by rw [arrow3_two_three]; norm_num
+  have h4 : arrow3 2 4 < 10 ^ (10 ^ 34) := by
+    rw [show (4 : ℕ) = 3 + 1 from rfl, arrow3_two_succ]
+    exact three_pow_lt_ten_pow (by rw [arrow3_two_three]; decide) h3
+  have hpos : 0 < arrow3 2 4 :=
+    lt_of_lt_of_le (by decide : 0 < 5) (succ_le_arrow3_succ 1 4)
+  have h5 : arrow3 2 5 < 10 ^ (10 ^ (10 ^ 34)) := by
+    rw [show (5 : ℕ) = 4 + 1 from rfl, arrow3_two_succ]
+    exact three_pow_lt_ten_pow hpos.ne' h4.le
+  exact Nat.cast_lt.mpr h5
+
 @[googol_edge] theorem skewes_lt_googolduplex : skewes < googolduplex :=
   three_powers_lt (a := 34) (b := 100) (by decide)
 
