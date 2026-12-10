@@ -46,4 +46,23 @@ theorem binaryArrow_rank_mono (n : ℕ) : Monotone (fun r => arrow 2 r n) := by
     | zero => simp [arrow]
     | succ n => exact binary_inflates (r + 1) _ (by omega)
 
+/-- Two extra levels in a binary tower suffice to dominate a tower of threes,
+with room for a second change of base when the tower itself is a height. -/
+theorem arrow3_two_add_two_le_binary (n : ℕ) :
+    arrow3 2 n + 2 ≤ arrow 2 2 (n + 2) := by
+  -- Keep a factor of two in the exponent to absorb the change from 3 to 2².
+  suffices h : 2 * arrow3 2 n + 2 ≤ arrow 2 2 (n + 2) by omega
+  induction n with
+  | zero => norm_num [arrow3, arrow]
+  | succ n ih =>
+    have step (m : ℕ) : arrow 2 2 (m + 1) = 2 ^ arrow 2 2 m := by rw [arrow, arrow_one]
+    rw [arrow3_two_succ, show n + 1 + 2 = n + 2 + 1 from rfl, step]
+    calc
+      2 * 3 ^ arrow3 2 n + 2 ≤ 4 ^ arrow3 2 n * 4 := by
+        have := Nat.pow_le_pow_left (by decide : 3 ≤ 4) (arrow3 2 n)
+        have : 0 < 4 ^ arrow3 2 n := by positivity
+        omega
+      _ = 2 ^ (2 * arrow3 2 n + 2) := by rw [pow_add, pow_mul]; rfl
+      _ ≤ 2 ^ arrow 2 2 (n + 2) := Nat.pow_le_pow_right (by decide) ih
+
 end Googology
