@@ -9,6 +9,7 @@ import Googology.Catalog.Graham
 import Googology.Catalog.Bowers
 import Googology.Catalog.Moser
 import Googology.Claims.Moser
+import Googology.Notation.Kruskal
 import Googology.Catalog.Trees
 import Googology.Catalog.Subcubic
 import Googology.Catalog.LongSequences

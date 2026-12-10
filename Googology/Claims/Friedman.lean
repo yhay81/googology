@@ -7,10 +7,6 @@ import Googology.Catalog.Graham
 
 namespace Googology
 
-/-- The finite form of labelled Kruskal bounds every admissible sequence length. -/
-@[googol_edge "Harvey Friedman, FOM 273, existence of TREE[k]. https://fomarchive.ugent.be/2006-March/010279.html"]
-theorem tree_allFinite : Fn.AllFinite tree := by sorry
-
 /-- The subcubic graph theorem gives a finite bound at every vertex budget. -/
 @[googol_edge "Harvey Friedman, FOM 274, Theorem 1 and definition of SSCG. https://www.fomarchive.ugent.be/2006-April/010305.html"]
 theorem sscg_allFinite : Fn.AllFinite sscg := by sorry

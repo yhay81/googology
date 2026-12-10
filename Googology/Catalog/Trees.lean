@@ -1,5 +1,6 @@
 import Googology.Graph.Attr
 import Googology.Notation.LabelledTree
+import Googology.Notation.Kruskal
 import Mathlib.Data.Fin.Pigeonhole
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
@@ -107,5 +108,16 @@ theorem tree_monotone : Monotone tree := by
   refine le_supOf ⟨fun i => recolor (T i), bound, ?_⟩
   rintro i j hij ⟨f, colors, meets⟩
   exact bad i j hij ⟨f, fun x => Fin.ext (congrArg (Fin.val : Fin l → ℕ) (colors x)), meets⟩
+
+/-- The finite form of labelled Kruskal bounds every admissible sequence length. -/
+@[googol_edge "Harvey Friedman, FOM 273, existence of TREE[k]. https://fomarchive.ugent.be/2006-March/010279.html"]
+theorem tree_allFinite : Fn.AllFinite tree := by
+  intro k
+  obtain ⟨n, bound⟩ := LabelledTree.bounded_length k (fun i => i + 1)
+  have h : tree k ≤ (n : ℕ∞) := by
+    apply supOf_le
+    rintro m ⟨T, size, bad⟩
+    exact Nat.cast_le.mpr (bound m T size bad)
+  exact ne_top_of_le_ne_top (ENat.natCast_ne_top n) h
 
 end Googology
