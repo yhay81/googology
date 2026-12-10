@@ -4,6 +4,7 @@ import Googology.Graph.Export
 import Googology.Notation.Arrow
 import Googology.Notation.Polygon
 import Googology.Notation.ArrowTen
+import Googology.Notation.GoodsteinOrdinal
 import Googology.Catalog.Arrow
 import Googology.Catalog.Graham
 import Googology.Catalog.Bowers

@@ -9,9 +9,6 @@ import Googology.Catalog.TreeIterations
 
 namespace Googology
 
-@[googol_edge "R. L. Goodstein, On the restricted ordinal theorem (1944), pp. 34–35, with bases 2,3,… . https://doi.org/10.2307/2268019"]
-theorem goodstein_finite : Fn.AllFinite goodstein := by sorry
-
 /-- Caicedo's one-based zero index at 4 is 3·2^402653211 − 2. Subtract one to count steps. -/
 @[googol_edge "Andrés Caicedo, Goodstein’s function (2007), §1.1 after Theorem 1.6. https://andrescaicedo.wordpress.com/wp-content/uploads/2008/04/goodstein.pdf#page=4"]
 theorem googol_lt_goodstein_four : googol < goodstein 4 := by sorry

@@ -1,6 +1,7 @@
 import Googology.Graph.Attr
 import Googology.Notation.Goodstein
 import Googology.Notation.FirstWitness
+import Googology.Notation.GoodsteinOrdinal
 import Mathlib.Tactic.IntervalCases
 
 /-!
@@ -18,6 +19,13 @@ Caicedo numbers the initial term 1, so his G(n) is one greater than this count. 
 calculation the start 4 takes 3 · 2^402653211 − 3 steps under our convention. -/
 @[googol_node "Goodstein G({})"]
 noncomputable def goodstein : Fn := fun n => firstWitness fun t => Goodstein.term n t = 0
+
+/-- Every Goodstein sequence from base two eventually reaches zero. -/
+@[googol_edge "R. L. Goodstein, On the restricted ordinal theorem (1944), pp. 34–35, with bases 2,3,… . https://doi.org/10.2307/2268019"]
+theorem goodstein_finite : Fn.AllFinite goodstein := by
+  intro n
+  obtain ⟨t, ht⟩ := Goodstein.reaches_zero n
+  exact ne_top_of_le_ne_top (ENat.natCast_ne_top t) (firstWitness_le ht)
 
 @[googol_edge] theorem goodstein_zero : goodstein 0 = 0 :=
   firstWitness_eq rfl (by omega)
