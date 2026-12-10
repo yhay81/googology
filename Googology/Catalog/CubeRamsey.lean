@@ -1,4 +1,5 @@
 import Googology.Graph.Attr
+import Googology.Catalog.Arrow
 import Googology.Notation.FirstWitness
 import Googology.Notation.BinaryArrow
 import Mathlib.Combinatorics.HalesJewett
@@ -111,6 +112,18 @@ def binaryPentation : Fn := fun n => (arrow 2 3 n : ℕ)
 private theorem tower_four : arrow 2 2 4 = 65536 := by
   have step (n : ℕ) : arrow 2 2 (n + 1) = 2 ^ arrow 2 2 n := by rw [arrow, arrow_one]
   norm_num [step, show arrow 2 2 0 = 1 by rw [arrow]]
+
+/-- Apply the two-level change of base to both towers in tritri. The resulting
+binary tower has height at most 2↑↑5, well below Lipka's 2↑↑5138. -/
+@[googol_edge] theorem tritri_lt_lipka : tritri < lipkaBound := by
+  apply Nat.cast_lt.mpr
+  rw [show arrow3 3 3 = arrow3 2 (arrow3 2 3) from arrow3_succ_three 2]
+  calc
+    arrow3 2 (arrow3 2 3) < arrow 2 2 (arrow3 2 3 + 2) :=
+      lt_of_lt_of_le (Nat.lt_add_of_pos_right (by decide : 0 < 2))
+        (arrow3_two_add_two_le_binary _)
+    _ ≤ arrow 2 2 (arrow 2 2 5) := (binaryArrow_strict 2).monotone (arrow3_two_add_two_le_binary 3)
+    _ < arrow 2 2 (arrow 2 2 5138) := binaryArrow_strict 2 (binaryArrow_strict 2 (by decide))
 
 @[googol_edge] theorem lipka_lt_lavrov : lipkaBound < lavrovBound := by
   have h : 5138 < arrow 2 2 9 := calc
