@@ -15,10 +15,6 @@ theorem tree_allFinite : Fn.AllFinite tree := by sorry
 @[googol_edge "Harvey Friedman, FOM 274, Theorem 1 and definition of SSCG. https://www.fomarchive.ugent.be/2006-April/010305.html"]
 theorem sscg_allFinite : Fn.AllFinite sscg := by sorry
 
-/-- Friedman's finite word problem has a longest admissible word over every finite alphabet. -/
-@[googol_edge "Harvey Friedman, Long Finite Sequences, JCTA 95 (2001), Theorem 1.2. https://doi.org/10.1006/jcta.2000.3154"]
-theorem friedmanN_allFinite : Fn.AllFinite friedmanN := by sorry
-
 /-- The three-letter word problem stays below Graham's number. -/
 @[googol_edge "Harvey Friedman, n(3) < Graham's number < n(4) < TREE[3] (2006). https://fomarchive.ugent.be/2006-March/010290.html"]
 theorem friedmanN_three_lt_graham : friedmanN 3 < graham := by sorry
