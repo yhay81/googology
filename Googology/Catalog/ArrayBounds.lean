@@ -1,4 +1,5 @@
 import Googology.Catalog.BowersArrays
+import Googology.Catalog.Skewes
 import Mathlib.Order.Iterate
 
 /-!
@@ -174,5 +175,31 @@ the prime from a hundred to ten. -/
   have lower := iter_gain (step 0) 7
   have grow := rankRow_bound 0 ((rankRow 0)^[7] 10) (by omega)
   omega
+
+private theorem ten_two_tower_step {a w : ℕ} (h : a < arrow 10 2 w) :
+    arrow 10 2 (w + 1) > 10 ^ a := by
+  rw [arrow_ten_two_succ]
+  exact Nat.pow_lt_pow_right (by decide : 1 < 10) h
+
+/-- Skewes's printed decimal bound is far below the boogol. Its exponent 1000 is below
+`10↑↑3`, so the tower fits in `10↑↑5`; two arrows then grow to ten and finally a hundred
+arrows at right argument at least three. -/
+@[googol_edge]
+theorem skewesDecimal_lt_boogol : skewesDecimal < boogol := by
+  apply Nat.cast_lt.mpr
+  have h2 : 1000 < arrow 10 2 2 := by
+    rw [show (2 : ℕ) = 1 + 1 by norm_num, arrow_ten_two_succ]
+    rw [show (1 : ℕ) = 0 + 1 by norm_num, arrow_ten_two_succ, arrow_succ_zero]
+    norm_num
+  have h3 : 10 ^ 1000 < arrow 10 2 3 := ten_two_tower_step h2
+  have h4 := ten_two_tower_step h3
+  have h5 := ten_two_tower_step h4
+  have hrank1 : arrow 10 2 5 < arrow 10 10 5 :=
+    ten_rank_strict (by decide : 3 ≤ 5) (by decide : 2 < 10)
+  have harg : arrow 10 10 5 < arrow 10 10 10 :=
+    ten_arg_strict 10 (by decide : 5 < 10)
+  have hrank2 : arrow 10 10 10 < arrow 10 100 10 :=
+    ten_rank_strict (by decide : 3 ≤ 10) (by decide : 10 < 100)
+  exact h5.trans (hrank1.trans (harg.trans hrank2))
 
 end Googology
