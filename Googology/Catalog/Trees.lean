@@ -108,4 +108,27 @@ theorem tree_monotone : Monotone tree := by
   rintro i j hij ⟨f, colors, meets⟩
   exact bad i j hij ⟨f, fun x => Fin.ext (congrArg (Fin.val : Fin l → ℕ) (colors x)), meets⟩
 
+/-- Three colours admit seven trees: use one red singleton, two shrinking green chains,
+then four shrinking blue chains. Distinct colours exclude cross-block embeddings. -/
+@[googol_edge]
+theorem tree_two_lt_tree_three : tree 2 < tree 3 := by
+  have long : ((7 : ℕ) : ℕ∞) ≤ tree 3 := by
+    apply le_supOf
+    let T : Fin 7 → LabelledTree 3 :=
+      ![.singleton 0, .chain 1 1, .singleton 1, .chain 3 2, .chain 2 2, .chain 1 2, .singleton 2]
+    let c : Fin 7 → Fin 3 := ![0, 1, 1, 2, 2, 2, 2]
+    have labels (i : Fin 7) (x : Fin (T i).size) : (T i).label x = c i := by
+      fin_cases i <;> rfl
+    have sizes : ∀ i j : Fin 7, i < j → c i = c j → (T j).size < (T i).size := by
+      decide
+    refine ⟨T, ?_, ?_⟩
+    · intro i
+      fin_cases i <;> decide
+    · intro i j hij ⟨f, same, _⟩
+      let x : Fin (T i).size := ⟨0, (T i).inhabited⟩
+      have hc : c i = c j := by rw [← labels i x, ← labels j (f x), same x]
+      exact (not_le_of_gt (sizes i j hij hc)) (Fin.le_of_embedding f)
+  rw [tree_two]
+  exact lt_of_lt_of_le (by decide) long
+
 end Googology
