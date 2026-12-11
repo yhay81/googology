@@ -1,5 +1,5 @@
 import Googology.Catalog.Arrow
-import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Algebra.Order.Floor.Ring
 
 /-!
@@ -41,6 +41,26 @@ private theorem two_powers_lt {a b : ℕ} (h : a < b) :
 private theorem three_powers_lt {a b : ℕ} (h : a < b) :
     ((10 ^ (10 ^ (10 ^ a)) : ℕ) : ℕ∞) < ((10 ^ (10 ^ (10 ^ b)) : ℕ) : ℕ∞) :=
   two_powers_lt (Nat.pow_lt_pow_right (by decide : 1 < 10) h)
+
+/-- The conditional 1955 bound is below the 1933 bound. A decimal tower
+starting at 8 bounds the real expression before it is rounded up. -/
+@[googol_edge]
+theorem skewesConditional_lt_skewes : skewesConditional < skewes := by
+  have he : Real.exp 1 ≤ (10 : ℝ) := Real.exp_one_lt_three.le.trans (by norm_num)
+  have step {x : ℝ} {n : ℕ} (h : x ≤ (n : ℝ)) :
+      Real.exp x ≤ ((10 ^ n : ℕ) : ℝ) := by
+    push_cast
+    calc
+      Real.exp x ≤ Real.exp ((n : ℝ) * 1) := Real.exp_le_exp.mpr (by simpa using h)
+      _ = Real.exp 1 ^ n := Real.exp_nat_mul 1 n
+      _ ≤ 10 ^ n := by gcongr
+  have h0 : (7703 / 1000 : ℝ) ≤ ((8 : ℕ) : ℝ) := by norm_num
+  have h1 := step h0
+  have h2 := step h1
+  have h3 := step h2
+  have hceil : skewesConditional ≤ ((10 ^ (10 ^ (10 ^ 8)) : ℕ) : ℕ∞) :=
+    Nat.cast_le.mpr (Nat.ceil_le.mpr h3)
+  exact hceil.trans_lt (three_powers_lt (a := 8) (b := 34) (by decide))
 
 @[googol_edge] theorem googolplex_lt_skewes : googolplex < skewes :=
   two_powers_lt (a := 100) (b := 10 ^ 34) (by norm_num)
