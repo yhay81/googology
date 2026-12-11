@@ -1,3 +1,4 @@
+import Googology.Catalog.Trees
 import Googology.Graph.Attr
 import Googology.Notation.Subcubic
 import Mathlib.Data.Fin.Pigeonhole
@@ -45,5 +46,12 @@ theorem one_le_sscg_one : 1 ≤ sscg 1 := (by decide : (1 : ℕ∞) ≤ 3).trans
 /-- With three extra vertices, the descending edgeless sequence has length five. -/
 @[googol_edge]
 theorem five_le_sscg_three : 5 ≤ sscg 3 := le_sscg 3
+
+/-- TREE(1) is one, while three edgeless graphs on two, one, and zero vertices witness
+a lower bound for SSCG(1). -/
+@[googol_edge]
+theorem tree_one_lt_sscg_one : tree 1 < sscg 1 := by
+  rw [tree_one]
+  exact lt_of_lt_of_le (by decide : (1 : ℕ∞) < 3) (le_sscg 1)
 
 end Googology
