@@ -23,3 +23,4 @@ import Googology.Catalog.BusyBeaver
 import Googology.Claims.BusyBeaver
 import Googology.Claims.PaperBounds
 import Googology.Claims.OracleBeaver
+import Googology.Catalog.PentationBase
