@@ -1,4 +1,5 @@
 import Googology.Graph.Attr
+import Googology.Catalog.Subcubic
 import Googology.Notation.LabelledTree
 import Mathlib.Data.Fin.Pigeonhole
 import Mathlib.Data.Fin.VecNotation
@@ -44,6 +45,12 @@ theorem tree_one : tree 1 = 1 := by
     let j : Fin m := ⟨1, by omega⟩
     exact bad i j (show (0 : ℕ) < 1 by decide)
       (LabelledTree.embeds_of_size_one (bound i) ⟨0, (T j).inhabited⟩ fun _ => Subsingleton.elim ..)
+
+/-- TREE(1) is one, and two colours already give an SSCG-admissible sequence of length four. -/
+@[googol_edge]
+theorem tree_one_lt_sscg_two : tree 1 < sscg 2 := by
+  rw [tree_one]
+  exact (by decide : (1 : ℕ∞) < 4).trans_le (le_sscg 2)
 
 
 /-- A red vertex, a blue pair and a blue vertex witness length three. In any longer sequence the
