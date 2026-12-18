@@ -10,6 +10,7 @@ import Googology.Catalog.Bowers
 import Googology.Catalog.Moser
 import Googology.Claims.Moser
 import Googology.Catalog.Trees
+import Googology.Catalog.Goucher
 import Googology.Catalog.Subcubic
 import Googology.Catalog.LongSequences
 import Googology.Catalog.Conway
