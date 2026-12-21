@@ -13,6 +13,7 @@ import Googology.Catalog.Trees
 import Googology.Catalog.Subcubic
 import Googology.Catalog.LongSequences
 import Googology.Catalog.Conway
+import Googology.Catalog.LipkaBoundLower
 import Googology.Catalog.Fish
 import Googology.Catalog.BowersArrays
 import Googology.Catalog.Ackermann
