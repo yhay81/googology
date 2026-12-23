@@ -86,9 +86,6 @@ theorem pentation_five_lt_beaver_six : binaryPentation 5 < busyBeaverSteps 6 := 
 @[googol_edge "Mark Giroux, A Lower Bound for Kruskal’s Weak Tree Function, §1 and Definition 4; Kruskal’s tree theorem with finite branching up to isomorphism. https://arxiv.org/abs/2601.19658"]
 theorem weakTree_finite : Fn.AllFinite weakTree := by sorry
 
-@[googol_edge "Mark Giroux, A Lower Bound for Kruskal’s Weak Tree Function, Proposition 7. https://arxiv.org/abs/2601.19658"]
-theorem weakTree_two : weakTree 2 = 5 := by sorry
-
 @[googol_edge "Mark Giroux, A Lower Bound for Kruskal’s Weak Tree Function, Theorem 8. https://arxiv.org/abs/2601.19658"]
 theorem weakTree_three_lower : 844424930131960 ≤ weakTree 3 := by sorry
 
