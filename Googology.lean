@@ -8,6 +8,10 @@ import Googology.Catalog.Arrow
 import Googology.Catalog.Graham
 import Googology.Catalog.Bowers
 import Googology.Catalog.Moser
+import Googology.Catalog.SmallValues
+import Googology.Catalog.WordUpperBounds
+import Googology.Catalog.FunctionValues
+import Googology.Catalog.MoreValues
 import Googology.Claims.Moser
 import Googology.Catalog.Trees
 import Googology.Catalog.Subcubic
@@ -17,6 +21,10 @@ import Googology.Catalog.Fish
 import Googology.Catalog.BowersArrays
 import Googology.Catalog.Ackermann
 import Googology.Catalog.ArrayBounds
+import Googology.Catalog.DecimalScale
+import Googology.Catalog.ArrowScale
+import Googology.Catalog.FunctionScale
+import Googology.Catalog.ArrayOrder
 import Googology.Claims.Friedman
 import Googology.Claims.Fish
 import Googology.Catalog.BusyBeaver
