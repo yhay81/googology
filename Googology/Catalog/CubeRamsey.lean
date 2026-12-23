@@ -1,6 +1,8 @@
 import Googology.Graph.Attr
 import Googology.Notation.FirstWitness
 import Googology.Notation.BinaryArrow
+import Googology.Notation.CubeEdges
+import Googology.Notation.TicTacToeBound
 import Mathlib.Combinatorics.HalesJewett
 import Mathlib.Data.Fin.Rev
 import Mathlib.Data.Sym.Sym2
@@ -79,6 +81,26 @@ noncomputable def ticTacToe (d : ℕ) : Num := by
   exact fun d _ => Nat.cast_le.mpr (Nat.find_min' (Cube.ttt_exists d)
     (Cube.ttt_of_hj (Nat.find_spec (Cube.hj_exists d))))
 
+/-- Color the edges of the (n + 1)-cube by the four-letter words of their last n coordinates,
+each edge directed from its lexicographically smaller end. In a monochromatic planar clique,
+the four edges that change the first varying coordinate spell a monochromatic tic-tac-toe line.
+Hence TTT(4,2,1) + 1 ≤ Graham(2). -/
+@[googol_edge] theorem ticTacToe_one_lt_cube_two : ticTacToe 1 < grahamDimension 2 := by
+  classical
+  by_cases h : ∃ n, Cube.Graham 2 n
+  · have dim : Cube.Graham 2 (Nat.find h) := Nat.find_spec h
+    rw [grahamDimension, firstWitness_eq dim fun _ => Nat.find_min h]
+    generalize Nat.find h = n at dim
+    cases n with
+    | zero =>
+      obtain ⟨space, -⟩ := dim fun _ => true
+      exact (space.proper 0).elim fun i _ => i.elim0
+    | succ m =>
+      have line : Cube.TTT 1 m := SignedWord.exists_mono_space_of_edges dim
+      exact Nat.cast_lt.mpr (Nat.lt_succ_of_le (Nat.find_min' (Cube.ttt_exists 1) line))
+  · rw [show grahamDimension 2 = ⊤ by simp [grahamDimension, firstWitness, h]]
+    exact ENat.natCast_lt_top _
+
 /-- The 1971 Graham–Rothschild upper bound for the planar clique problem. Apply
 F(m) = 2 ↑ᵐ 3 seven times to 12. Lavrov, Lee and Mackey give this transcription in their
 author manuscript. The minimum dimension is a separate entry, Graham(2). -/
@@ -121,6 +143,16 @@ private theorem tower_four : arrow 2 2 4 = 65536 := by
 
 @[googol_edge] theorem ticTacToe_six_le_halesJewett : ticTacToe 6 ≤ halesJewett 6 :=
   ticTacToe_le_halesJewett 6 (by decide)
+
+/-- Shelah's cube lemma, used twice, gives a 126-dimensional space on which a color depends only
+on whether each letter is at least 2. On the letters 1 and 2 the more frequent color then contains
+a six-dimensional tic-tac-toe space, because 126 = 2(2⁶ - 1). Each dimension in the cube lemma
+adds two floors to a tower of twos, so the words need fewer than 2↑↑(2↑↑5138) letters. -/
+@[googol_edge] theorem ticTacToe_six_lt_lipka : ticTacToe 6 < lipkaBound := by
+  classical
+  obtain ⟨n, lt, space⟩ := SignedWord.exists_length_six
+  exact Nat.cast_lt.mpr ((Nat.find_min' (Cube.ttt_exists 6) space).trans_lt
+    (Nat.lt_of_succ_lt lt))
 
 private theorem pent_step (n : ℕ) : arrow 2 3 (n + 1) = arrow 2 2 (arrow 2 3 n) := by rw [arrow]
 
