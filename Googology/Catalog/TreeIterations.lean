@@ -1,6 +1,7 @@
 import Googology.Catalog.WeakTree
 import Googology.Catalog.Subcubic
 import Googology.Catalog.Arrow
+import Googology.Notation.PathForest
 import Mathlib.Logic.Function.Iterate
 
 /-!
@@ -41,5 +42,25 @@ def subcubicSequenceBound : Num := ((2 ^ (3 * 2 ^ 95) - 9 : ℕ) : ℕ∞)
     have := h.trans_le (Nat.pow_le_pow_right (by decide : 0 < 2) hb)
     exact Nat.cast_lt.mpr (by omega)
   exact compare (a := 10 ^ 100) (b := 400) (n := 3 * 2 ^ 95) (by decide) (by decide)
+
+/-- After a triangle and a star, use disjoint unions of paths with at most five vertices. An
+embedding never moves a vertex to a shorter path, so the numbers of paths of each length can
+decrease lexicographically, longest paths first. Replacing a path with two vertices by as many
+isolated vertices as the budget allows doubles the step number. Replacing the last path with
+three vertices leaves 3 · 2^95 − 1 paths with two vertices, which gives the tower of exponents.
+Goucher's sequence is about three times as long as the stated bound. -/
+@[googol_edge]
+theorem subcubicSequenceBound_le_sscg_two : subcubicSequenceBound ≤ sscg 2 := by
+  obtain ⟨n, hn⟩ : ∃ n, n + 1 = 3 * 2 ^ 95 := ⟨3 * 2 ^ 95 - 1, by decide⟩
+  have run := PathForest.goucher_run hn
+  have pos := Nat.one_le_two_pow (n := n)
+  rw [subcubicSequenceBound, ← hn, Nat.pow_succ]
+  generalize 2 ^ n = x at run pos ⊢
+  obtain rfl | large : x = 1 ∨ 2 ≤ x := by omega
+  · exact zero_le
+  rw [show 6 * x - 6 = 3 + (6 * x - 9) by omega] at run
+  obtain ⟨G, bound, bad⟩ := run.toFin
+  exact (Nat.cast_le.mpr (by omega : x * 2 - 9 ≤ 6 * x - 9)).trans
+    (le_supOf ⟨G, fun i => (bound i).trans (by omega), bad⟩)
 
 end Googology

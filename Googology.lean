@@ -17,6 +17,8 @@ import Googology.Catalog.Fish
 import Googology.Catalog.BowersArrays
 import Googology.Catalog.Ackermann
 import Googology.Catalog.ArrayBounds
+import Googology.Catalog.TreeIterateBounds
+import Googology.Catalog.SubcubicBounds
 import Googology.Claims.Friedman
 import Googology.Claims.Fish
 import Googology.Catalog.BusyBeaver

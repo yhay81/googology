@@ -35,8 +35,4 @@ theorem friedmanN_four_lt_tree_three : friedmanN 4 < tree 3 := by sorry
 @[googol_edge "Harvey Friedman, FOM 274, concluding comparison of SSCG(13) with TREE[3]. https://www.fomarchive.ugent.be/2006-April/010305.html"]
 theorem tree_three_lt_sscg_thirteen : tree 3 < sscg 13 := by sorry
 
-/-- Goucher strengthens the comparison to graphs with only three extra vertices. -/
-@[googol_edge "Adam P. Goucher, Fast-growing functions revisited (2020), Theorem 4. https://cp4space.hatsya.com/2020/07/24/fast-growing-functions-revisited/"]
-theorem tree_three_lt_sscg_three : tree 3 < sscg 3 := by sorry
-
 end Googology
