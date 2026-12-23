@@ -1,0 +1,40 @@
+import Googology.Catalog.TreeIterateBounds
+import Googology.Notation.SubcubicSequence
+
+/-!
+# Subcubic graphs outgrow labelled trees
+
+A labelled tree can be coded as a subcubic graph whose size is linear in the size of the tree. A
+few dominoes, which cannot be drawn in the codes, allow one to run through many sequences of codes
+one after the other.
+-/
+
+namespace Googology
+
+/-- After an opening of 95 graphs, use codes of trees with 17 labels until the step number exceeds
+TREE(17), and then codes of trees with TREE(17) labels. At this point there is room for
+TREE(TREE(17)) − 1 dominoes. Each time a domino is removed, the current step number allows codes of
+trees with TREE(k) labels, where k is the previous number of labels. -/
+@[googol_edge]
+theorem goucherGraphBound_lt_sscg_three : goucherGraphBound < sscg 3 := by
+  obtain ⟨g, hg, grow, longest⟩ := SubcubicRun.exists_longest
+  have mono : Monotone g := fun m n h =>
+    Nat.cast_le.mp ((hg m).symm.trans_le ((tree_monotone h).trans_eq (hg n)))
+  have bound : goucherGraphBound = (g^[g^[2] 3] 3 : ℕ) := by
+    have inner := TreeIterates.iterateLength_natCast hg 2 3
+    have outer := TreeIterates.iterateLength_natCast hg (g^[2] 3) 3
+    rw [← inner] at outer
+    exact outer
+  have start : g (g 3) ≤ g (g 17) := mono (mono (by decide))
+  have three : 3 ≤ g (g 17) := by
+    have := grow 17 (by decide)
+    have := grow (g 17) (by omega)
+    omega
+  rw [bound]
+  refine (Nat.cast_le.mpr ?_).trans_lt (SubcubicRun.iterate_lt_sscg longest grow)
+  obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le start
+  calc g^[g (g 3)] 3 ≤ g^[g (g 3)] (g^[d] (g (g 17))) :=
+        mono.iterate _ (three.trans (SubcubicRun.iterate_ge grow d _ (by omega)))
+    _ = g^[g (g 17)] (g (g 17)) := by rw [← Function.iterate_add_apply, ← hd]
+
+end Googology
