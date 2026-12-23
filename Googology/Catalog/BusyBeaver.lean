@@ -1,5 +1,7 @@
 import Googology.Graph.Attr
+import Googology.Catalog.Bowers
 import Googology.Notation.BusyBeaver
+import Googology.Notation.KropitzMachine
 
 /-!
 # Radó's busy beaver
@@ -42,5 +44,20 @@ theorem busyBeaver_one : busyBeaver 1 = 1 := by
   let printAndHalt : Beaver.Machine 1 := fun _ _ => (true, true, none)
   exact max_eq_one (fun M : Beaver.Machine 1 => Beaver.score M 0) printAndHalt Beaver.score_one_le
     (Beaver.score_immediate (mark := true) (dir := true) rfl)
+
+/-- Kropitz's six-state machine of May 2022 halts with at least `12 * 10↑↑15` ones, more than the
+decker, 10↑↑10. Fifteen rounds each replace the length `n` of a counter by about `3 ^ (n / 4 + 3) / 2`,
+and the sixteenth meets a multiple of four and halts. -/
+@[googol_edge]
+theorem decker_lt_busyBeaver_six : decker < busyBeaver 6 := by
+  apply Nat.cast_lt.mpr
+  have tower : StrictMono (arrow 10 2) := strictMono_nat_of_lt_succ fun w => by
+    rw [arrow_ten_two_succ]
+    exact Nat.lt_pow_self (by decide)
+  have small : arrow 10 2 10 < arrow 10 2 15 := tower (by decide)
+  have large := Beaver.Kropitz.score_large
+  have score : Beaver.score Beaver.Kropitz.machine 0 ≤ _ :=
+    Finset.le_sup (f := fun M : Beaver.Machine 6 => Beaver.score M 0) (Finset.mem_univ _)
+  exact lt_of_lt_of_le (by omega) (large.trans score)
 
 end Googology
