@@ -8,6 +8,7 @@ import Googology.Catalog.Arrow
 import Googology.Catalog.Graham
 import Googology.Catalog.Bowers
 import Googology.Catalog.Moser
+import Googology.Catalog.EventualScale
 import Googology.Claims.Moser
 import Googology.Catalog.Trees
 import Googology.Catalog.Subcubic
@@ -17,6 +18,10 @@ import Googology.Catalog.Fish
 import Googology.Catalog.BowersArrays
 import Googology.Catalog.Ackermann
 import Googology.Catalog.ArrayBounds
+import Googology.Catalog.DecimalScale
+import Googology.Catalog.ArrowScale
+import Googology.Catalog.FunctionBounds
+import Googology.Catalog.FunctionScale
 import Googology.Claims.Friedman
 import Googology.Claims.Fish
 import Googology.Catalog.BusyBeaver
