@@ -1,4 +1,5 @@
 import Googology.Catalog.BusyBeaverSteps
+import Googology.Notation.HaltingSurvey
 import Googology.Notation.OracleMachine
 
 /-!
@@ -91,5 +92,25 @@ noncomputable def busyBeaverOmega : Fn := oracleTime OracleBeaver.omegaJump
 
 @[googol_edge] theorem busyBeaverSteps_le_omega : Fn.LeFrom 0 busyBeaverSteps busyBeaverOmega :=
   steps_le_oracleTime _
+
+/-- For large n, an oracle machine with n states can ask which ordinary n-state machines halt, run
+each of those and so outlast them all. Writing n takes only a fraction of the states. -/
+@[googol_edge]
+theorem busyBeaverSteps_eventuallyLT_oneJump : Fn.EventuallyLT busyBeaverSteps busyBeaverOneJump := by
+  classical
+  obtain ⟨N, hN⟩ := HaltingSurvey.exists_forall_lt_longest
+  refine ⟨N + 1, fun n hn => ?_⟩
+  obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  have beats := hN n (by omega)
+  obtain ⟨M, -, hM⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty
+    fun M : Beaver.Machine (n + 1) => Beaver.steps M 0
+  refine Nat.cast_lt.mpr (hM ▸ ?_)
+  by_cases h : ∃ t, (Beaver.run M 0 t).state = none
+  · rw [Beaver.steps, dite_eq_left h]
+    exact beats M _ (Nat.find_spec h) fun t ht => Nat.find_min h ht
+  · rw [Beaver.steps, dite_eq_right h]
+    exact Nat.zero_lt_one.trans <| beats (fun _ _ => (false, false, none)) 1 rfl fun t ht => by
+      obtain rfl : t = 0 := by omega
+      exact Option.some_ne_none _
 
 end Googology

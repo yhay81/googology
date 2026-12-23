@@ -16,10 +16,6 @@ exceeds that length at every sufficiently large input. -/
 @[googol_edge "Aaronson, The Busy Beaver Frontier (2020), Proposition 3, applied to the total Goodstein length function (Kirby–Paris, Theorem 1). https://scottaaronson.com/bb.pdf#page=5"]
 theorem goodstein_eventuallyLT_busyBeaverSteps : Fn.EventuallyLT goodstein busyBeaverSteps := by sorry
 
-/-- A halting oracle can compute ordinary Busy Beaver, so its own Busy Beaver eventually exceeds it. -/
-@[googol_edge "Aaronson, The Busy Beaver Frontier (2020), §3, Above and Below Busy Beaver. https://scottaaronson.com/bb.pdf#page=6"]
-theorem busyBeaverSteps_eventuallyLT_oneJump : Fn.EventuallyLT busyBeaverSteps busyBeaverOneJump := by sorry
-
 /-- A second-jump contestant can compute BB₁ and eventually outgrow it in running time. -/
 @[googol_edge "Aaronson, The Busy Beaver Frontier (2020), §3, paragraph introducing SUPERHALT. https://scottaaronson.com/bb.pdf#page=6"]
 theorem busyBeaverOneJump_eventuallyLT_twoJumps : Fn.EventuallyLT busyBeaverOneJump busyBeaverTwoJumps := by sorry
