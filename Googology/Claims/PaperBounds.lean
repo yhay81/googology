@@ -58,21 +58,6 @@ theorem friedmanVector_finite : Fn.AllFinite friedmanVector := by sorry
 @[googol_edge "Graham and Rothschild, Ramsey’s theorem for n-parameter sets (1971), Corollary 12. https://doi.org/10.1090/S0002-9947-1971-0284352-8"]
 theorem grahamDimension_finite : Fn.AllFinite grahamDimension := by sorry
 
-@[googol_edge "Lavrov, Lee and Mackey, author manuscript, abstract and §1.1; transcription of the 1971 bound. https://arxiv.org/abs/1304.6910"]
-theorem grahamDimension_two_le_original : grahamDimension 2 ≤ grahamRothschild := by sorry
-
-@[googol_edge "Lavrov, Lee and Mackey, Improved upper and lower bounds on a geometric Ramsey problem, §1.3, bound after Theorem 1.3. https://doi.org/10.1016/j.ejc.2014.06.003"]
-theorem grahamDimension_two_le_lavrov : grahamDimension 2 ≤ lavrovBound := by sorry
-
-@[googol_edge "Lavrov, Lee and Mackey, Theorem 1.2 with d = 1. https://arxiv.org/pdf/1304.6910#page=3"]
-theorem ticTacToe_one_lt_cube_two : ticTacToe 1 < grahamDimension 2 := by sorry
-
-@[googol_edge "Lipka, Further improving of upper bound on a geometric Ramsey problem, Lemma 6. https://arxiv.org/abs/1905.05617"]
-theorem ticTacToe_six_lt_lipka : ticTacToe 6 < lipkaBound := by sorry
-
-@[googol_edge "Lipka, Lemma 6 and proof of Theorem 1. https://arxiv.org/abs/1905.05617"]
-theorem grahamDimension_two_lt_lipka : grahamDimension 2 < lipkaBound := by sorry
-
 /-- Skewes gives a strict real inequality. Rounding the left side up gives a weak integer bound. -/
 @[googol_edge "Skewes (1955), Part II, final estimate on p. 69. https://doi.org/10.1112/plms/s3-5.1.48"]
 theorem skewesUnconditional_le_decimal : skewesUnconditional ≤ skewesDecimal := by sorry
