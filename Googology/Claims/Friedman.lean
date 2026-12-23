@@ -27,10 +27,6 @@ theorem friedmanN_three_lt_graham : friedmanN 3 < graham := by sorry
 @[googol_edge "Harvey Friedman, n(3) < Graham's number < n(4) < TREE[3] (2006). https://fomarchive.ugent.be/2006-March/010290.html"]
 theorem graham_lt_friedmanN_four : graham < friedmanN 4 := by sorry
 
-/-- TREE(3) exceeds the maximum word length on four letters. -/
-@[googol_edge "Harvey Friedman, n(3) < Graham's number < n(4) < TREE[3] (2006). https://fomarchive.ugent.be/2006-March/010290.html"]
-theorem friedmanN_four_lt_tree_three : friedmanN 4 < tree 3 := by sorry
-
 /-- Friedman compares the thirteen-extra-vertex subcubic graph number directly with TREE(3). -/
 @[googol_edge "Harvey Friedman, FOM 274, concluding comparison of SSCG(13) with TREE[3]. https://www.fomarchive.ugent.be/2006-April/010305.html"]
 theorem tree_three_lt_sscg_thirteen : tree 3 < sscg 13 := by sorry
