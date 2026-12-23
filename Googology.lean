@@ -17,8 +17,11 @@ import Googology.Catalog.Fish
 import Googology.Catalog.BowersArrays
 import Googology.Catalog.Ackermann
 import Googology.Catalog.ArrayBounds
+import Googology.Catalog.ArrayOrder
+import Googology.Catalog.TreeArrays
+import Googology.Catalog.GoodsteinTrees
+import Googology.Catalog.FishArrays
 import Googology.Claims.Friedman
-import Googology.Claims.Fish
 import Googology.Catalog.BusyBeaver
 import Googology.Claims.BusyBeaver
 import Googology.Claims.PaperBounds

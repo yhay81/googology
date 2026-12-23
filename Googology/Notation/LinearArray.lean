@@ -1,4 +1,5 @@
 import Googology.Notation.ArrowTen
+import Mathlib.Data.List.Induction
 import Mathlib.Data.List.Shortlex
 import Mathlib.Logic.Function.Iterate
 
@@ -124,5 +125,113 @@ theorem five_entry_reset (a : ℕ) : value a 2 [1, 1, 2] = value a a [a, a] := b
   change row a [a - 1, a - 1, 0] a = row a [a - 1, a - 1] a
   rw [row_eq a [a - 1, a - 1, 0]]
   rfl
+
+/-! ## The recursion in Bowers's own terms
+
+`value_append_one`, `value_succ` and `value_reset` are the whole recursion, for arrays of any
+length. Together with `value_nil` they determine every value at a positive prime.
+-/
+
+private theorem row_append_zero (a : ℕ) (cs : List ℕ) : row a (cs ++ [0]) = row a cs := by
+  match cs with
+  | [] =>
+    rw [row_eq, row_eq]
+    funext b
+    exact arrow_one a b
+  | [c] => rw [row_eq a ([c] ++ [0])]; rfl
+  | c :: d :: tail =>
+    rw [row_eq a (c :: d :: tail ++ [0])]
+    simp only [List.cons_append, evalRow]
+    rw [ite_eq_left (by rw [← List.cons_append, ← List.cons_append, List.getLast?_concat]),
+      ← List.cons_append, ← List.cons_append, List.dropLast_concat]
+
+private theorem pivot_found (k n : ℕ) (rest : List ℕ) :
+    pivot (List.replicate k 0 ++ (n + 1) :: rest) = .found k n rest := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    change pivot (0 :: (List.replicate k 0 ++ (n + 1) :: rest)) = _
+    rw [pivot, ih]
+
+private theorem row_pivot (a : ℕ) {cs : List ℕ} (len : 2 ≤ cs.length)
+    (last : cs.getLast? ≠ some 0) :
+    row a cs = rowStep a (pivot cs) (fun ys _ => row a ys) := by
+  match cs, len with
+  | c :: d :: tail, _ =>
+    rw [row_eq]
+    exact ite_eq_right last
+
+private theorem row_succ (a n m : ℕ) (rest : List ℕ) :
+    row a ((n + 1) :: rest) (m + 1) = (row a (n :: rest))^[m] a := by
+  induction rest using List.reverseRecOn with
+  | nil =>
+    rw [row_eq, row_eq]
+    change arrow a (n + 2) (m + 1) = (arrow a (n + 1))^[m] a
+    induction m with
+    | zero =>
+      have one : ∀ k, arrow a k 1 = a := by
+        intro k
+        induction k with
+        | zero => simp [arrow]
+        | succ k ih => rw [← Nat.zero_add 1, arrow_succ_succ, arrow_succ_zero, ih]
+      exact one _
+    | succ m ih => rw [arrow_succ_succ, ih, Function.iterate_succ_apply']
+  | append_singleton rest x ih =>
+    by_cases hx : x = 0
+    · subst hx
+      rw [← List.cons_append, ← List.cons_append, row_append_zero, row_append_zero, ih]
+    · rw [row_pivot a (by simp) (by
+        rw [← List.cons_append, List.getLast?_concat]; simpa using hx)]
+      rfl
+
+private theorem row_reset (a k n m : ℕ) (rest : List ℕ) :
+    row a (List.replicate (k + 1) 0 ++ (n + 1) :: rest) (m + 1) =
+      (fun x => row a (List.replicate k (a - 1) ++ (x - 1) :: n :: rest) a)^[m] a := by
+  have direct (rest : List ℕ)
+      (last : (List.replicate (k + 1) 0 ++ (n + 1) :: rest).getLast? ≠ some 0) :
+      row a (List.replicate (k + 1) 0 ++ (n + 1) :: rest) (m + 1) =
+        (fun x => row a (List.replicate k (a - 1) ++ (x - 1) :: n :: rest) a)^[m] a := by
+    rw [row_pivot a (by simp; omega) last, pivot_found]
+    rfl
+  induction rest using List.reverseRecOn with
+  | nil => exact direct [] (by simp)
+  | append_singleton rest x ih =>
+    by_cases hx : x = 0
+    · subst hx
+      simp only [← List.cons_append, ← List.append_assoc, row_append_zero]
+      exact ih
+    · exact direct _ (by
+        rw [← List.cons_append, ← List.append_assoc, List.getLast?_concat]; simpa using hx)
+
+/-- With no controls the array {a, b} is a power. -/
+theorem value_nil (a b : ℕ) : value a b [] = a ^ b := by
+  unfold value
+  rw [List.map_nil, row_eq]
+  rfl
+
+/-- A trailing one can be dropped. -/
+theorem value_append_one (a b : ℕ) (cs : List ℕ) : value a b (cs ++ [1]) = value a b cs := by
+  unfold value
+  rw [List.map_append]
+  exact congrFun (row_append_zero a _) b
+
+/-- When the first control exceeds one, the prime counts iterations of the array with that
+control lowered by one, starting at the base. -/
+theorem value_succ (a m n : ℕ) (cs : List ℕ) :
+    value a (m + 1) ((n + 2) :: cs) = (fun x => value a x ((n + 1) :: cs))^[m] a := by
+  unfold value
+  simp only [List.map_cons, Nat.add_sub_cancel, show n + 2 - 1 = n + 1 from rfl]
+  exact row_succ a n m _
+
+/-- When the controls begin with ones, the previous value goes just before the first control that
+exceeds one, that control is lowered, and the places on the left, prime included, become the
+base. -/
+theorem value_reset (a k m n : ℕ) (cs : List ℕ) :
+    value a (m + 1) (List.replicate (k + 1) 1 ++ (n + 2) :: cs) =
+      (fun x => value a a (List.replicate k a ++ x :: (n + 1) :: cs))^[m] a := by
+  unfold value
+  simp only [List.map_append, List.map_replicate, List.map_cons, Nat.add_sub_cancel,
+    Nat.sub_self, show n + 2 - 1 = n + 1 from rfl]
+  exact row_reset a k n m _
 
 end Googology.LinearArray
