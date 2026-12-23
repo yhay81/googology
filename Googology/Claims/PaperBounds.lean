@@ -22,9 +22,6 @@ theorem goodstein_four_lt_wainer : goodstein 4 < wainerOmega 3 := by sorry
 @[googol_edge "Caicedo, Goodstein’s function, §1.1, pp. 4–5 of the manuscript: even the digit count of G(5) exceeds G(4). https://andrescaicedo.wordpress.com/wp-content/uploads/2008/04/goodstein.pdf#page=4"]
 theorem goodstein_four_lt_five : goodstein 4 < goodstein 5 := by sorry
 
-@[googol_edge "Friedman, Long Finite Sequences, Theorem 1.6. https://doi.org/10.1006/jcta.2000.3154"]
-theorem friedmanN_two : friedmanN 2 = 11 := by sorry
-
 @[googol_edge "Friedman, Long Finite Sequences, §6, Dougherty’s computations after Theorem 6.7. https://doi.org/10.1006/jcta.2000.3154"]
 theorem friedmanM_two : friedmanM 2 = 31 := by sorry
 
