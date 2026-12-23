@@ -64,9 +64,6 @@ theorem grahamDimension_two_le_original : grahamDimension 2 ≤ grahamRothschild
 @[googol_edge "Lavrov, Lee and Mackey, Improved upper and lower bounds on a geometric Ramsey problem, §1.3, bound after Theorem 1.3. https://doi.org/10.1016/j.ejc.2014.06.003"]
 theorem grahamDimension_two_le_lavrov : grahamDimension 2 ≤ lavrovBound := by sorry
 
-@[googol_edge "Lavrov, Lee and Mackey, Theorem 1.2 with d = 1. https://arxiv.org/pdf/1304.6910#page=3"]
-theorem ticTacToe_one_lt_cube_two : ticTacToe 1 < grahamDimension 2 := by sorry
-
 @[googol_edge "Lipka, Further improving of upper bound on a geometric Ramsey problem, Lemma 6. https://arxiv.org/abs/1905.05617"]
 theorem ticTacToe_six_lt_lipka : ticTacToe 6 < lipkaBound := by sorry
 
