@@ -1,5 +1,10 @@
 import Googology.Catalog.BusyBeaverSteps
+import Googology.Catalog.Goodstein
+import Googology.Notation.BeaverCompiler
+import Googology.Notation.GoodsteinPrimrec
+import Googology.Notation.GoodsteinOrdinalValue
 import Googology.Notation.OracleMachine
+import Mathlib.Computability.RE
 
 /-!
 # Oracle Busy Beaver functions
@@ -91,5 +96,41 @@ noncomputable def busyBeaverOmega : Fn := oracleTime OracleBeaver.omegaJump
 
 @[googol_edge] theorem busyBeaverSteps_le_omega : Fn.LeFrom 0 busyBeaverSteps busyBeaverOmega :=
   steps_le_oracleTime _
+
+/-- The time function of ordinary Busy Beaver eventually exceeds every computable function f,
+because machines with n states, for large n, can print n and then compute for more than f(n)
+steps. -/
+theorem eventuallyLT_busyBeaverSteps_of_computable {f : ℕ → ℕ} (hf : Computable f) :
+    Fn.EventuallyLT (fun n => (f n : ℕ∞)) busyBeaverSteps := by
+  classical
+  obtain ⟨N, hN⟩ := BeaverCompiler.exists_machine_of_computable hf
+  refine ⟨N + 1, fun n hn => ?_⟩
+  obtain ⟨n, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  obtain ⟨T, k, hk, halt, first⟩ := hN n (by omega)
+  have h : ∃ t, (Beaver.run T 0 t).state = none := ⟨k, halt⟩
+  have steps : Beaver.steps T 0 = k := by
+    rw [Beaver.steps, dite_eq_left h]
+    exact (Nat.find_eq_iff h).mpr ⟨halt, first⟩
+  exact Nat.cast_lt.mpr <| (steps ▸ hk).trans_le <|
+    Finset.le_sup (f := fun T : Beaver.Machine (n + 1) => Beaver.steps T 0) (Finset.mem_univ T)
+
+/-- Suppose that a computable test of n and m succeeds for some m at every n, and that f(n) is at most
+every such m. Then a program can search for m, so the time function exceeds f eventually. -/
+private theorem eventuallyLT_busyBeaverSteps_of_search {f : Fn} {P : ℕ → ℕ → Prop}
+    (hP : ComputablePred fun x : ℕ × ℕ => P x.1 x.2) (total : ∀ n, ∃ m, P n m)
+    (bound : ∀ n m, P n m → f n ≤ m) : Fn.EventuallyLT f busyBeaverSteps := by
+  classical
+  obtain ⟨N, hN⟩ := eventuallyLT_busyBeaverSteps_of_computable (Computable.find hP total)
+  exact ⟨N, fun n hn => (bound n _ (Nat.find_spec (total n))).trans_lt (hN n hn)⟩
+
+/-- Every Goodstein sequence reaches zero, because replacing each base by ω gives ordinals that
+decrease at every step. The terms are primitive recursive, so running the sequence to zero computes
+its length. Ordinary Busy Beaver therefore exceeds that length at every sufficiently large input. -/
+@[googol_edge]
+theorem goodstein_eventuallyLT_busyBeaverSteps : Fn.EventuallyLT goodstein busyBeaverSteps :=
+  eventuallyLT_busyBeaverSteps_of_search
+    (Primrec.eq.comp GoodsteinPrimrec.primrec_term (Primrec.const 0)).computablePred
+    GoodsteinOrdinalValue.exists_term_eq_zero fun n _ =>
+      firstWitness_le (P := fun t => Goodstein.term n t = 0)
 
 end Googology
