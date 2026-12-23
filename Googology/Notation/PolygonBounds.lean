@@ -199,4 +199,72 @@ theorem polygon_two_ten_lt_arrow3_three : polygon 2 10 < arrow3 3 12 := by
   rw [polygon_succ]
   omega
 
+/-! ## Polygons with any number of sides, and the Graham sequence -/
+
+/-- If one application of a polygon adds one level, then `m` nested polygons add `m` levels. -/
+theorem two_mul_iterate_add_two_le_of_step (k : ℕ)
+    (step : ∀ j n, 3 ≤ n → 2 * n + 2 ≤ arrow3 (k + 2) j →
+      2 * polygon k n + 2 ≤ arrow3 (k + 2) (j + 1)) :
+    ∀ m j n, 3 ≤ n → 2 * n + 2 ≤ arrow3 (k + 2) j →
+      2 * (polygon k)^[m] n + 2 ≤ arrow3 (k + 2) (j + m)
+  | 0, _, _, _, h => h
+  | m + 1, j, n, h3, h => by
+    rw [Function.iterate_succ_apply, show j + (m + 1) = j + 1 + m by omega]
+    exact two_mul_iterate_add_two_le_of_step k step m (j + 1) _ (h3.trans (le_polygon k n))
+      (step j n h3 h)
+
+/-- A polygon with `k + 4` sides adds only one level to `3 ↑ᵏ⁺³`: if `2n + 2 ≤ 3 ↑ᵏ⁺³ j`, then twice
+`n` inside the polygon, plus two, is at most `3 ↑ᵏ⁺³ (j + 1)`. One more side costs one more arrow. -/
+theorem two_mul_polygon_add_two_le : ∀ k j n, 3 ≤ n → 2 * n + 2 ≤ arrow3 (k + 3) j →
+    2 * polygon (k + 1) n + 2 ≤ arrow3 (k + 3) (j + 1)
+  | 0, j, n, h3, h => two_mul_iterate_add_two_le 1 j n h3 h
+  | k + 1, j, n, h3, h => by
+    have start : 2 * n + 2 ≤ arrow3 (k + 3) (n + 1) := by
+      have := three_mul_le_arrow3 (k + 3) (n + 1)
+      omega
+    have room : n + 1 + n ≤ arrow3 (k + 3 + 1) j := by
+      change 2 * n + 2 ≤ arrow3 (k + 3 + 1) j at h
+      omega
+    rw [show arrow3 (k + 1 + 3) (j + 1) = arrow3 (k + 3) (arrow3 (k + 3 + 1) j) from
+      arrow3_succ_succ (k + 3) j]
+    exact (two_mul_iterate_add_two_le_of_step (k + 1) (two_mul_polygon_add_two_le k)
+      n (n + 1) n h3 start).trans (arrow3_mono (k + 3) room)
+
+/-- 2 inside a polygon with `k + 4` sides is less than half of `3 ↑ᵏ⁺³ 3`. -/
+theorem two_mul_polygon_two_add_two_le : ∀ k, 2 * polygon (k + 1) 2 + 2 ≤ arrow3 (k + 3) 3
+  | 0 => by
+    have h : arrow3 2 3 ≤ arrow3 3 3 := arrow3_level_succ_le 2 3 (by decide)
+    rw [arrow3_two_three] at h
+    change 2 * polygon 1 2 + 2 ≤ arrow3 3 3
+    rw [polygon_one_two]
+    omega
+  | k + 1 => by
+    have h3 : 3 ≤ polygon (k + 1) 2 := by
+      have := polygon_level_mono (n := 2) (Nat.le_add_left 1 k) (by decide)
+      rw [polygon_one_two] at this
+      omega
+    rw [polygon_succ_two, arrow3_succ_three]
+    refine (two_mul_polygon_add_two_le k 3 _ h3 (two_mul_polygon_two_add_two_le k)).trans
+      (arrow3_mono (k + 3) ?_)
+    have := add_nine_le_arrow3_three (k + 3)
+    omega
+
+/-- 2 inside a polygon with as many sides as 2 inside a pentagon is already below the second term
+`g₂` of the Graham sequence. -/
+theorem polygon_mega_two_lt_grahamSeq_two : polygon (polygon 2 2 - 3) 2 < grahamSeq 2 := by
+  have h256 := le_polygon_two_two
+  have sides : polygon 2 2 ≤ grahamSeq 1 := by
+    rw [grahamSeq_one, arrow3_succ_three]
+    refine polygon_two_two_lt_arrow3_two.le.trans
+      ((arrow3_level_succ_le 2 259 (by decide)).trans (arrow3_mono 3 ?_))
+    have h : arrow3 2 3 ≤ arrow3 3 3 := arrow3_level_succ_le 2 3 (by decide)
+    rw [arrow3_two_three] at h
+    omega
+  obtain ⟨k, hk⟩ : ∃ k, polygon 2 2 - 3 = k + 1 := ⟨polygon 2 2 - 4, by omega⟩
+  have hp := two_mul_polygon_two_add_two_le k
+  have arrows : k + 3 ≤ grahamSeq 1 := by omega
+  have hg : arrow3 (k + 3) 3 ≤ grahamSeq 2 := arrow3_level_mono arrows (by decide)
+  rw [hk]
+  omega
+
 end Googology
