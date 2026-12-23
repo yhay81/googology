@@ -46,15 +46,6 @@ theorem iteratedBound_lt_friedmanN_four : friedmanFourBound < friedmanN 4 := by 
 @[googol_edge "Friedman, Long Finite Sequences, Lemma 5.3. https://doi.org/10.1006/jcta.2000.3154"]
 theorem friedmanF_le_n_shift : Fn.LeAffine 1 1 7 friedmanF friedmanN := by sorry
 
-@[googol_edge "Friedman, Long Finite Sequences, §6, Theorem 6.5 with k + 1 = 2. https://doi.org/10.1006/jcta.2000.3154"]
-theorem friedmanM_finite : Fn.AllFinite friedmanM := by sorry
-
-@[googol_edge "Friedman, Long Finite Sequences, Lemma 5.3 and Theorem 1.2. https://doi.org/10.1006/jcta.2000.3154"]
-theorem friedmanF_finite : Fn.AllFinite friedmanF := by sorry
-
-@[googol_edge "Friedman, Long Finite Sequences, Theorem 2.3. https://doi.org/10.1006/jcta.2000.3154"]
-theorem friedmanVector_finite : Fn.AllFinite friedmanVector := by sorry
-
 @[googol_edge "Graham and Rothschild, Ramsey’s theorem for n-parameter sets (1971), Corollary 12. https://doi.org/10.1090/S0002-9947-1971-0284352-8"]
 theorem grahamDimension_finite : Fn.AllFinite grahamDimension := by sorry
 
@@ -82,9 +73,6 @@ theorem busyBeaverSteps_five : busyBeaverSteps 5 = 47176870 := by sorry
 
 @[googol_edge "Blanchard et al., Table 1 and Appendix B, six-state two-symbol machine. https://arxiv.org/abs/2509.12337"]
 theorem pentation_five_lt_beaver_six : binaryPentation 5 < busyBeaverSteps 6 := by sorry
-
-@[googol_edge "Mark Giroux, A Lower Bound for Kruskal’s Weak Tree Function, §1 and Definition 4; Kruskal’s tree theorem with finite branching up to isomorphism. https://arxiv.org/abs/2601.19658"]
-theorem weakTree_finite : Fn.AllFinite weakTree := by sorry
 
 @[googol_edge "Mark Giroux, A Lower Bound for Kruskal’s Weak Tree Function, Proposition 7. https://arxiv.org/abs/2601.19658"]
 theorem weakTree_two : weakTree 2 = 5 := by sorry
