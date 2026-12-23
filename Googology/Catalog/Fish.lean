@@ -1,5 +1,6 @@
 import Googology.Graph.Attr
-import Googology.Notation.Fish
+import Googology.Notation.FishBounds
+import Googology.Catalog.Graham
 
 /-!
 # Fish numbers · ふぃっしゅ数
@@ -36,5 +37,10 @@ noncomputable def fishThree : Num :=
 @[googol_edge] theorem fishOne_finite : fishOne ≠ ⊤ := ENat.natCast_ne_top _
 @[googol_edge] theorem fishTwo_finite : fishTwo ≠ ⊤ := ENat.natCast_ne_top _
 @[googol_edge] theorem fishThree_finite : fishThree ≠ ⊤ := ENat.natCast_ne_top _
+
+/-- Fish's first construction passes Graham's number. -/
+@[googol_edge]
+theorem graham_lt_fishOne : graham < fishOne :=
+  Nat.cast_lt.mpr (Fish.grahamSeq_lt_iterate_next₁ 62)
 
 end Googology
