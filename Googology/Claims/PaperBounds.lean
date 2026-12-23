@@ -80,9 +80,6 @@ theorem skewesUnconditional_le_decimal : skewesUnconditional ≤ skewesDecimal :
 @[googol_edge "Blanchard et al., Determination of the fifth Busy Beaver value, Theorem 1.1 (Coq-BB5). https://arxiv.org/abs/2509.12337"]
 theorem busyBeaverSteps_five : busyBeaverSteps 5 = 47176870 := by sorry
 
-@[googol_edge "Blanchard et al., Table 1 and Appendix B, six-state two-symbol machine. https://arxiv.org/abs/2509.12337"]
-theorem pentation_five_lt_beaver_six : binaryPentation 5 < busyBeaverSteps 6 := by sorry
-
 @[googol_edge "Mark Giroux, A Lower Bound for Kruskal’s Weak Tree Function, §1 and Definition 4; Kruskal’s tree theorem with finite branching up to isomorphism. https://arxiv.org/abs/2601.19658"]
 theorem weakTree_finite : Fn.AllFinite weakTree := by sorry
 
