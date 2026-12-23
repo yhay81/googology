@@ -1,6 +1,7 @@
 import Googology.Catalog.LongSequences
+import Googology.Notation.BadSequence
 import Googology.Notation.BinaryArrow
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Friedman’s finite word and tuple problems
@@ -80,5 +81,47 @@ def friedmanFourBound : Num :=
   ((A^[A 187196] 1 : ℕ) : ℕ∞)
 
 @[googol_edge] theorem friedmanFour_finite : friedmanFourBound ≠ ⊤ := ENat.natCast_ne_top _
+
+/-- Every fₖ(1) is finite, because Dickson's lemma rules out an infinite bad sequence of tuples
+and the bound on the sums leaves finitely many candidates at each position. -/
+@[googol_edge]
+theorem friedmanVector_finite : Fn.AllFinite friedmanVector := by
+  intro k
+  by_cases hk : k = 0
+  · simp [hk, friedmanVector]
+  simp only [friedmanVector, ite_eq_right hk]
+  refine BadSequence.supOf_ne_top (S := fun i => {v : Fin k → ℕ | ∑ s, v s ≤ i + 1})
+    wellQuasiOrdered_le fun i =>
+      (Set.Finite.pi' fun _ => Set.finite_Iic (i + 1)).subset fun v hv s => ?_
+  exact (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ s)).trans hv
+
+/-- Every F(k) is finite, because Higman's lemma rules out an infinite bad sequence of words and
+the length bound leaves finitely many candidates at each position. -/
+@[googol_edge]
+theorem friedmanF_finite : Fn.AllFinite friedmanF := by
+  intro k
+  by_cases hk : k = 0
+  · simp [hk, friedmanF]
+  simp only [friedmanF, ite_eq_right hk]
+  exact BadSequence.supOf_ne_top (S := fun i => {w : List (Fin k) | w.length ≤ i + 2})
+    BadSequence.wellQuasiOrdered_sublist fun i => List.finite_length_le _ _
+
+/-- Every m(k) is finite, because the blocks of one long word, taken from position k onwards, form a
+bad sequence of words whose length Higman's lemma and Kőnig's lemma bound. -/
+@[googol_edge]
+theorem friedmanM_finite : Fn.AllFinite friedmanM := by
+  intro k
+  by_cases hk : k = 0
+  · simp [hk, friedmanM]
+  simp only [friedmanM, ite_eq_right hk]
+  obtain ⟨N, hN⟩ := BadSequence.exists_length_bound
+    (S := fun t => {w : List (Fin 2) | w.length ≤ k + t + 1})
+    BadSequence.wellQuasiOrdered_sublist fun t => List.finite_length_le _ _
+  refine ne_top_of_le_ne_top (ENat.natCast_ne_top (2 * (k + N) + 1)) (supOf_le ?_)
+  rintro m ⟨w, -, bad⟩
+  have := hN (m / 2 + 1 - k) (fun t => (w.drop (k + t - 1)).take (k + t + 1))
+    ⟨fun t => List.length_take_le _ _, fun i j hij =>
+      bad (k + i) (k + j) (by omega) (by omega) (by omega)⟩
+  exact Nat.cast_le.mpr (by omega)
 
 end Googology
