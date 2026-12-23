@@ -1,4 +1,6 @@
 import Googology.Catalog.BusyBeaver
+import Googology.Catalog.CubeRamsey
+import Googology.Notation.ChampionMachine
 
 /-!
 # Busy beaver running times
@@ -65,5 +67,20 @@ noncomputable def busyBeaverSteps : Fn
     apply Nat.cast_le.mpr
     exact Finset.sup_le fun M _ => (Beaver.score_le_steps M 0).trans
       (Finset.le_sup (f := fun T : Beaver.Machine (n + 1) => Beaver.steps T 0) (Finset.mem_univ M))
+
+/-- The six-state champion of June 2025 halts with more than `2↑↑↑5 = 2↑↑(2↑↑65536)` ones. Its nested
+binary counters make three towers of twos in a row, each as high as a number that the one before it
+has produced. -/
+@[googol_edge]
+theorem pentation_five_lt_score_six : binaryPentation 5 < busyBeaver 6 := by
+  apply Nat.cast_lt.mpr
+  have score : Beaver.score Beaver.Champion.machine 0 ≤ _ :=
+    Finset.le_sup (f := fun M : Beaver.Machine 6 => Beaver.score M 0) (Finset.mem_univ _)
+  exact lt_of_lt_of_le Beaver.Champion.score_large score
+
+/-- A machine that leaves more than `2↑↑↑5` ones has made more steps than that. -/
+@[googol_edge]
+theorem pentation_five_lt_beaver_six : binaryPentation 5 < busyBeaverSteps 6 :=
+  pentation_five_lt_score_six.trans_le (busyBeaver_le_steps 6 (Nat.zero_le _))
 
 end Googology
