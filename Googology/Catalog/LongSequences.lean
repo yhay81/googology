@@ -1,4 +1,5 @@
 import Googology.Graph.Attr
+import Googology.Notation.WordSearch
 import Mathlib.Data.List.Basic
 
 /-!
@@ -33,5 +34,17 @@ theorem friedmanN_one : friedmanN 1 = 3 := by
     rw [eq] at no
     simp [List.drop_replicate, List.take_replicate, Nat.min_eq_left (show 2 ≤ m by omega),
       Nat.min_eq_left (show 3 ≤ m - 1 by omega)] at no
+
+/-- Friedman's word 12221111111 has eleven letters. A search through all words on two letters, which
+stops at the first nested pair of blocks, closes before length twelve. -/
+@[googol_edge]
+theorem friedmanN_two : friedmanN 2 = 11 := by
+  change supOf _ = ((11 : ℕ) : ℕ∞)
+  apply supOf_eq
+  · have good : WordSearch.Good 1 [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0] :=
+      WordSearch.good_of_bounded (by decide +kernel)
+    exact ⟨_, rfl, good⟩
+  · rintro m ⟨w, rfl, good⟩
+    exact WordSearch.length_le_of_closed (k := 1) le_rfl (by decide +kernel) good
 
 end Googology
