@@ -8,6 +8,7 @@ import Googology.Catalog.Arrow
 import Googology.Catalog.Graham
 import Googology.Catalog.Bowers
 import Googology.Catalog.Moser
+import Googology.Catalog.BusyBeaverThree
 import Googology.Claims.Moser
 import Googology.Catalog.Trees
 import Googology.Catalog.Subcubic
