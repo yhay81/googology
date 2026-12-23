@@ -73,10 +73,6 @@ theorem ticTacToe_six_lt_lipka : ticTacToe 6 < lipkaBound := by sorry
 @[googol_edge "Lipka, Lemma 6 and proof of Theorem 1. https://arxiv.org/abs/1905.05617"]
 theorem grahamDimension_two_lt_lipka : grahamDimension 2 < lipkaBound := by sorry
 
-/-- Skewes gives a strict real inequality. Rounding the left side up gives a weak integer bound. -/
-@[googol_edge "Skewes (1955), Part II, final estimate on p. 69. https://doi.org/10.1112/plms/s3-5.1.48"]
-theorem skewesUnconditional_le_decimal : skewesUnconditional ≤ skewesDecimal := by sorry
-
 @[googol_edge "Blanchard et al., Determination of the fifth Busy Beaver value, Theorem 1.1 (Coq-BB5). https://arxiv.org/abs/2509.12337"]
 theorem busyBeaverSteps_five : busyBeaverSteps 5 = 47176870 := by sorry
 
