@@ -1,5 +1,7 @@
 import Googology.Graph.Attr
+import Googology.Catalog.Arrow
 import Googology.Notation.Goodstein
+import Googology.Notation.GoodsteinDigits
 import Googology.Notation.FirstWitness
 import Mathlib.Tactic.IntervalCases
 
@@ -40,6 +42,13 @@ noncomputable def goodstein : Fn := fun n => firstWitness fun t => Goodstein.ter
   · decide +kernel
   · intro k hk
     interval_cases k <;> decide +kernel
+
+/-- The sequence of 4 runs for more than a googol of steps. From base 24 on, removing one square of
+the base `b - 1` turns `b` into `b * 2 ^ b`, so the base alone soon exceeds a googol. Caicedo's
+one-based index of the final zero is 3·2^402653211 − 2. -/
+@[googol_edge]
+theorem googol_lt_goodstein_four : googol < goodstein 4 :=
+  GoodsteinDigits.ten_pow_lt_firstWitness_four
 
 /-- The first limit level of the Löb–Wainer hierarchy in Caicedo’s convention.
 Start with successor. At a successor level iterate the preceding function n times from n.
