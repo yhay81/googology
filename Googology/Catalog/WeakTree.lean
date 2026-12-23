@@ -1,4 +1,6 @@
 import Googology.Catalog.Trees
+import Googology.Notation.BadSequence
+import Googology.Notation.Kruskal
 
 /-!
 # Kruskal’s weak tree function
@@ -50,5 +52,12 @@ noncomputable def weakTree : Fn := fun n => supOf fun m =>
     have ha : (T a).size = 2 := by have := small ab; omega
     have hb : 2 ≤ (T b).size := by have := small bc; omega
     exact bad a b ab (LabelledTree.embeds_of_size_two ha hb fun _ _ => Subsingleton.elim ..)
+
+/-- Every tree(n) is finite, because Kruskal's theorem rules out an infinite bad sequence of trees
+and the size bound leaves finitely many candidates at each position. -/
+@[googol_edge]
+theorem weakTree_finite : Fn.AllFinite weakTree := fun n =>
+  BadSequence.supOf_ne_top (S := fun i => {T : LabelledTree 1 | T.size ≤ i + 1 + n})
+    Kruskal.wellQuasiOrdered_embeds fun _ => Kruskal.finite_size_le _
 
 end Googology
