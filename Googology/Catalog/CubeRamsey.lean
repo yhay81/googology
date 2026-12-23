@@ -1,6 +1,7 @@
 import Googology.Graph.Attr
 import Googology.Notation.FirstWitness
 import Googology.Notation.BinaryArrow
+import Googology.Notation.CubeEdges
 import Mathlib.Combinatorics.HalesJewett
 import Mathlib.Data.Fin.Rev
 import Mathlib.Data.Sym.Sym2
@@ -78,6 +79,26 @@ noncomputable def ticTacToe (d : ℕ) : Num := by
   classical
   exact fun d _ => Nat.cast_le.mpr (Nat.find_min' (Cube.ttt_exists d)
     (Cube.ttt_of_hj (Nat.find_spec (Cube.hj_exists d))))
+
+/-- Color the edges of the (n + 1)-cube by the four-letter words of their last n coordinates,
+each edge directed from its lexicographically smaller end. In a monochromatic planar clique,
+the four edges that change the first varying coordinate spell a monochromatic tic-tac-toe line.
+Hence TTT(4,2,1) + 1 ≤ Graham(2). -/
+@[googol_edge] theorem ticTacToe_one_lt_cube_two : ticTacToe 1 < grahamDimension 2 := by
+  classical
+  by_cases h : ∃ n, Cube.Graham 2 n
+  · have dim : Cube.Graham 2 (Nat.find h) := Nat.find_spec h
+    rw [grahamDimension, firstWitness_eq dim fun _ => Nat.find_min h]
+    generalize Nat.find h = n at dim
+    cases n with
+    | zero =>
+      obtain ⟨space, -⟩ := dim fun _ => true
+      exact (space.proper 0).elim fun i _ => i.elim0
+    | succ m =>
+      have line : Cube.TTT 1 m := SignedWord.exists_mono_space_of_edges dim
+      exact Nat.cast_lt.mpr (Nat.lt_succ_of_le (Nat.find_min' (Cube.ttt_exists 1) line))
+  · rw [show grahamDimension 2 = ⊤ by simp [grahamDimension, firstWitness, h]]
+    exact ENat.natCast_lt_top _
 
 /-- The 1971 Graham–Rothschild upper bound for the planar clique problem. Apply
 F(m) = 2 ↑ᵐ 3 seven times to 12. Lavrov, Lee and Mackey give this transcription in their
