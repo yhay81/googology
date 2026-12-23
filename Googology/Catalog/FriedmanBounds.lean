@@ -1,5 +1,7 @@
+import Googology.Catalog.Graham
 import Googology.Catalog.LongSequences
 import Googology.Notation.BinaryArrow
+import Googology.Notation.WordStages
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-!
@@ -80,5 +82,22 @@ def friedmanFourBound : Num :=
   ((A^[A 187196] 1 : ℕ) : ℕ∞)
 
 @[googol_edge] theorem friedmanFour_finite : friedmanFourBound ≠ ⊤ := ENat.natCast_ne_top _
+
+/-- A countdown inside a four-letter word runs through 65 stages, and each stage passes the next
+number of the Graham sequence. -/
+@[googol_edge]
+theorem graham_lt_friedmanN_four : graham < friedmanN 4 := by
+  obtain ⟨m, hm, h⟩ := WordStages.exists_long_word 62
+    ((by decide : 62 ≤ 187196).trans ((WordStages.le_jump _).trans
+      (WordStages.jump_mono WordStages.le_jump_three)))
+  exact (Nat.cast_lt.mpr ((WordStages.grahamSeq_le_jump 64).trans_lt hm)).trans_le (le_supOf h)
+
+/-- In a four-letter word a countdown can start as late as A(187196), and each of its stages
+applies the diagonal function A at least once. -/
+@[googol_edge]
+theorem iteratedBound_lt_friedmanN_four : friedmanFourBound < friedmanN 4 := by
+  obtain ⟨m, hm, h⟩ := WordStages.exists_long_word _ WordStages.diagonal_le_two_jumps
+  refine lt_of_lt_of_le (Nat.cast_lt.mpr (lt_of_le_of_lt ?_ hm)) (le_supOf h)
+  exact WordStages.diagonal_iterate_le _
 
 end Googology

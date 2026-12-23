@@ -40,9 +40,6 @@ theorem friedmanBinary_lt_m83 : friedmanBinaryBound < friedmanM 83 := by sorry
 @[googol_edge "Friedman, Long Finite Sequences, Theorem 6.8, bound from Dougherty’s long special sequence. https://doi.org/10.1006/jcta.2000.3154"]
 theorem dougherty_lt_friedmanN_three : doughertyBound < friedmanN 3 := by sorry
 
-@[googol_edge "Harvey Friedman, FOM, 29 March 2006, diagonal A and the A(L)-fold iterate with L ≥ 187196. https://fomarchive.ugent.be/2006-March/010290.html"]
-theorem iteratedBound_lt_friedmanN_four : friedmanFourBound < friedmanN 4 := by sorry
-
 @[googol_edge "Friedman, Long Finite Sequences, Lemma 5.3. https://doi.org/10.1006/jcta.2000.3154"]
 theorem friedmanF_le_n_shift : Fn.LeAffine 1 1 7 friedmanF friedmanN := by sorry
 
