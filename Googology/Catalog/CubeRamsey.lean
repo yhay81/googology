@@ -1,6 +1,7 @@
 import Googology.Graph.Attr
 import Googology.Notation.FirstWitness
 import Googology.Notation.BinaryArrow
+import Googology.Notation.GrahamRothschild
 import Mathlib.Combinatorics.HalesJewett
 import Mathlib.Data.Fin.Rev
 import Mathlib.Data.Sym.Sym2
@@ -44,6 +45,13 @@ def Graham (d n : ℕ) : Prop := ∀ color : Sym2 (Grid 2 n) → Bool,
   ∃ (space : Combinatorics.Subspace (Fin d) (Fin 2) (Fin n)) (flip : Fin n → Bool) (c : Bool),
     ∀ x y : Grid 2 d, x ≠ y → color (Sym2.mk (signed space flip x) (signed space flip y)) = c
 
+theorem graham_exists (d : ℕ) : ∃ n, Graham d n := by
+  obtain ⟨n, hn⟩ := GrahamRothschild.exists_mono_cube d
+  refine ⟨n, fun color => ?_⟩
+  obtain ⟨f, ⟨space, flip, hf⟩, c, hc⟩ := hn color
+  obtain rfl : f = signed space flip := funext fun x => funext (hf x)
+  exact ⟨space, flip, c, hc⟩
+
 end Cube
 
 /-- Graham(d) is the least dimension of a binary cube in which every red-blue coloring of
@@ -72,6 +80,14 @@ noncomputable def ticTacToe (d : ℕ) : Num := by
 
 @[googol_edge] theorem ticTacToe_finite : Fn.AllFinite ticTacToe :=
   fun _ => ENat.natCast_ne_top _
+
+/-- Hales–Jewett over pairs of bits makes the color of an edge depend only on the first coordinate
+where its endpoints differ and on the common part before it. Combinatorial lines then remove the
+dependence on the common part, and the pigeonhole principle selects d coordinates of one color. -/
+@[googol_edge] theorem grahamDimension_finite : Fn.AllFinite grahamDimension := by
+  intro d
+  obtain ⟨n, hn⟩ := Cube.graham_exists d
+  exact ne_top_of_le_ne_top (ENat.natCast_ne_top n) (firstWitness_le hn)
 
 /-- Every ordinary combinatorial space is a tic-tac-toe space with no coordinate reversed. -/
 @[googol_edge] theorem ticTacToe_le_halesJewett : Fn.LeFrom 0 ticTacToe halesJewett := by

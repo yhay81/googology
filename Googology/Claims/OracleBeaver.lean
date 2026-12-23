@@ -1,4 +1,3 @@
-import Googology.Catalog.Goodstein
 import Googology.Catalog.OracleBeaver
 import Googology.Catalog.Trees
 
@@ -10,11 +9,6 @@ namespace Googology
 level. Kruskal's theorem guarantees termination, so ordinary Busy Beaver eventually exceeds TREE. -/
 @[googol_edge "Aaronson, The Busy Beaver Frontier (2020), Proposition 3, applied to Friedman's finite TREE definition (FOM 273). https://scottaaronson.com/bb.pdf#page=5"]
 theorem tree_eventuallyLT_busyBeaverSteps : Fn.EventuallyLT tree busyBeaverSteps := by sorry
-
-/-- Running a Goodstein sequence to zero computes its length. Ordinary Busy Beaver therefore
-exceeds that length at every sufficiently large input. -/
-@[googol_edge "Aaronson, The Busy Beaver Frontier (2020), Proposition 3, applied to the total Goodstein length function (Kirby–Paris, Theorem 1). https://scottaaronson.com/bb.pdf#page=5"]
-theorem goodstein_eventuallyLT_busyBeaverSteps : Fn.EventuallyLT goodstein busyBeaverSteps := by sorry
 
 /-- A halting oracle can compute ordinary Busy Beaver, so its own Busy Beaver eventually exceeds it. -/
 @[googol_edge "Aaronson, The Busy Beaver Frontier (2020), §3, Above and Below Busy Beaver. https://scottaaronson.com/bb.pdf#page=6"]
