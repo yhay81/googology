@@ -1,6 +1,9 @@
 import Googology.Catalog.LongSequences
+import Googology.Catalog.Trees
+import Googology.Notation.BadSequence
 import Googology.Notation.BinaryArrow
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Googology.Notation.CombTree
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Friedman’s finite word and tuple problems
@@ -80,5 +83,76 @@ def friedmanFourBound : Num :=
   ((A^[A 187196] 1 : ℕ) : ℕ∞)
 
 @[googol_edge] theorem friedmanFour_finite : friedmanFourBound ≠ ⊤ := ENat.natCast_ne_top _
+
+/-- Every fₖ(1) is finite, because Dickson's lemma rules out an infinite bad sequence of tuples
+and the bound on the sums leaves finitely many candidates at each position. -/
+@[googol_edge]
+theorem friedmanVector_finite : Fn.AllFinite friedmanVector := by
+  intro k
+  by_cases hk : k = 0
+  · simp [hk, friedmanVector]
+  simp only [friedmanVector, ite_eq_right hk]
+  refine BadSequence.supOf_ne_top (S := fun i => {v : Fin k → ℕ | ∑ s, v s ≤ i + 1})
+    wellQuasiOrdered_le fun i =>
+      (Set.Finite.pi' fun _ => Set.finite_Iic (i + 1)).subset fun v hv s => ?_
+  exact (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ s)).trans hv
+
+/-- Every F(k) is finite, because Higman's lemma rules out an infinite bad sequence of words and
+the length bound leaves finitely many candidates at each position. -/
+@[googol_edge]
+theorem friedmanF_finite : Fn.AllFinite friedmanF := by
+  intro k
+  by_cases hk : k = 0
+  · simp [hk, friedmanF]
+  simp only [friedmanF, ite_eq_right hk]
+  exact BadSequence.supOf_ne_top (S := fun i => {w : List (Fin k) | w.length ≤ i + 2})
+    BadSequence.wellQuasiOrdered_sublist fun i => List.finite_length_le _ _
+
+/-- Every m(k) is finite, because the blocks of one long word, taken from position k onwards, form a
+bad sequence of words whose length Higman's lemma and Kőnig's lemma bound. -/
+@[googol_edge]
+theorem friedmanM_finite : Fn.AllFinite friedmanM := by
+  intro k
+  by_cases hk : k = 0
+  · simp [hk, friedmanM]
+  simp only [friedmanM, ite_eq_right hk]
+  obtain ⟨N, hN⟩ := BadSequence.exists_length_bound
+    (S := fun t => {w : List (Fin 2) | w.length ≤ k + t + 1})
+    BadSequence.wellQuasiOrdered_sublist fun t => List.finite_length_le _ _
+  refine ne_top_of_le_ne_top (ENat.natCast_ne_top (2 * (k + N) + 1)) (supOf_le ?_)
+  rintro m ⟨w, -, bad⟩
+  have := hN (m / 2 + 1 - k) (fun t => (w.drop (k + t - 1)).take (k + t + 1))
+    ⟨fun t => List.length_take_le _ _, fun i j hij =>
+      bad (k + i) (k + j) (by omega) (by omega) (by omega)⟩
+  exact Nat.cast_le.mpr (by omega)
+
+/-- TREE(3) exceeds n(4), because each block of a longest word on four letters can be spelled by
+four successive trees with three colours, which gives more trees than the word has letters. -/
+@[googol_edge]
+theorem friedmanN_four_lt_tree_three : friedmanN 4 < tree 3 := by
+  obtain ⟨N, hN⟩ := CombTree.exists_word_bound 4
+  have finite : friedmanN 4 ≠ ⊤ := by
+    refine ne_top_of_le_ne_top (ENat.natCast_ne_top N) (supOf_le ?_)
+    rintro m ⟨w, -, bad⟩
+    exact Nat.cast_le.mpr (hN m w fun i j hij => bad (i + 1) (j + 1) i.succ_pos (by omega))
+  have longer {m : ℕ} (w : List (Fin 4)) (hw : w.length = m)
+      (bad : ∀ i j : ℕ, 0 < i → i < j → 2 * j ≤ m →
+        ¬ ((w.drop (i - 1)).take (i + 1)).Sublist ((w.drop (j - 1)).take (j + 1))) :
+      ((m + 1 : ℕ) : ℕ∞) ≤ tree 3 :=
+    (Nat.cast_le.mpr (by omega)).trans (le_supOf (CombTree.admissible_of_word w hw
+      fun i j hij => bad (i + 1) (j + 1) i.succ_pos (by omega)))
+  by_contra! h
+  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp finite
+  rw [← hn] at h
+  have pos : 0 + 1 ≤ n := Nat.cast_le.mp
+    ((longer (m := 0) [] rfl fun _ _ _ _ _ => by omega).trans h)
+  have le : friedmanN 4 ≤ ((n - 1 : ℕ) : ℕ∞) := by
+    refine supOf_le ?_
+    rintro m ⟨w, hw, bad⟩
+    have := Nat.cast_le.mp ((longer w hw bad).trans h)
+    exact Nat.cast_le.mpr (by omega)
+  rw [← hn] at le
+  have := Nat.cast_le.mp le
+  omega
 
 end Googology
