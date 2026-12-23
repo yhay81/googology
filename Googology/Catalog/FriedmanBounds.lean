@@ -18,6 +18,20 @@ noncomputable def friedmanM : Fn := fun k => if k = 0 then 0 else supOf fun m =>
   ∃ w : List (Fin 2), w.length = m ∧ ∀ i j : ℕ, k ≤ i → i < j → 2 * j ≤ m →
     ¬ ((w.drop (i - 1)).take (i + 1)).Sublist ((w.drop (j - 1)).take (j + 1))
 
+/-- The word 1112212222221211…1 has 31 letters and no nested pair of blocks from position 2 on. The
+same search as for n(2) closes before length 32. -/
+@[googol_edge]
+theorem friedmanM_two : friedmanM 2 = 31 := by
+  change supOf _ = ((31 : ℕ) : ℕ∞)
+  apply supOf_eq
+  · have good : WordSearch.Good 2
+        [0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0] :=
+      WordSearch.good_of_bounded (by decide +kernel)
+    exact ⟨_, rfl, good⟩
+  · rintro m ⟨w, rfl, good⟩
+    exact WordSearch.length_le_of_closed (k := 2) (by decide) (by decide +kernel) good
+
 /-- Friedman's F(k) measures a sequence of whole words on k letters. Word i has
 length at most i + 1, starting at i = 1. No earlier word may be a subsequence of
 a later word. The paper treats positive k. We set F(0) = 0. -/
