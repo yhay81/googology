@@ -52,9 +52,6 @@ theorem friedmanM_finite : Fn.AllFinite friedmanM := by sorry
 @[googol_edge "Friedman, Long Finite Sequences, Lemma 5.3 and Theorem 1.2. https://doi.org/10.1006/jcta.2000.3154"]
 theorem friedmanF_finite : Fn.AllFinite friedmanF := by sorry
 
-@[googol_edge "Friedman, Long Finite Sequences, Theorem 2.3. https://doi.org/10.1006/jcta.2000.3154"]
-theorem friedmanVector_finite : Fn.AllFinite friedmanVector := by sorry
-
 @[googol_edge "Graham and Rothschild, Ramsey’s theorem for n-parameter sets (1971), Corollary 12. https://doi.org/10.1090/S0002-9947-1971-0284352-8"]
 theorem grahamDimension_finite : Fn.AllFinite grahamDimension := by sorry
 

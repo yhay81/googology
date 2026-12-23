@@ -1,6 +1,7 @@
 import Googology.Catalog.LongSequences
+import Googology.Notation.BadSequence
 import Googology.Notation.BinaryArrow
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Friedman’s finite word and tuple problems
@@ -80,5 +81,18 @@ def friedmanFourBound : Num :=
   ((A^[A 187196] 1 : ℕ) : ℕ∞)
 
 @[googol_edge] theorem friedmanFour_finite : friedmanFourBound ≠ ⊤ := ENat.natCast_ne_top _
+
+/-- Every fₖ(1) is finite, because Dickson's lemma rules out an infinite bad sequence of tuples
+and the bound on the sums leaves finitely many candidates at each position. -/
+@[googol_edge]
+theorem friedmanVector_finite : Fn.AllFinite friedmanVector := by
+  intro k
+  by_cases hk : k = 0
+  · simp [hk, friedmanVector]
+  simp only [friedmanVector, ite_eq_right hk]
+  refine BadSequence.supOf_ne_top (S := fun i => {v : Fin k → ℕ | ∑ s, v s ≤ i + 1})
+    wellQuasiOrdered_le fun i =>
+      (Set.Finite.pi' fun _ => Set.finite_Iic (i + 1)).subset fun v hv s => ?_
+  exact (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ s)).trans hv
 
 end Googology
