@@ -7,6 +7,7 @@ import Googology.Notation.ArrowTen
 import Googology.Catalog.Arrow
 import Googology.Catalog.Graham
 import Googology.Catalog.Bowers
+import Googology.Catalog.GiggolPentation
 import Googology.Catalog.Moser
 import Googology.Claims.Moser
 import Googology.Catalog.Trees
